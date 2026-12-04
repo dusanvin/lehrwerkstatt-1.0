@@ -14,13 +14,12 @@ use Throwable;
 
 class ImageController extends Controller
 {
-
-    public function index() { 
-
+    public function index()
+    {
     }
 
-    public function store(Request $request) {
-
+    public function store(Request $request)
+    {
         $errorMessage = 'Das Profilbild konnte nicht hochgeladen werden. Bitte prüfen Sie Ihre Auswahl und versuchen Sie es erneut.';
         $filename = null;
 
@@ -42,13 +41,15 @@ class ImageController extends Controller
                 ],
             ]);
 
-            $filename = $request->file('image')->store('user');
+            $filename = $request->file('image')->store('imgs');
 
-            $img = Image::make(storage_path('app/' . $filename));
+            $fullPath = Storage::path($filename);
+
+            $img = Image::make($fullPath);
             $img->fit(300, 300, function ($constraint) {
                 $constraint->upsize();
             }, 'center');
-            $img->save(storage_path('app/' . $filename));
+            $img->save($fullPath);
 
             ImageFile::updateOrCreate(
                 ['user_id' => $user->id],
@@ -69,7 +70,6 @@ class ImageController extends Controller
                 'exception' => $e,
             ]);
 
-            // Remove file created in failed request
             if (!empty($filename) && Storage::exists($filename)) {
                 Storage::delete($filename);
             }
@@ -78,18 +78,35 @@ class ImageController extends Controller
         }
     }
 
-    public function show(Request $request, $user_id) {
-        $user = User::find($user_id);
-        //return Storage::download($user->image->filename); //FUNKTIONIERT
-        $path = storage_path('app/'.$user->image->filename);
-        return response()->file($path);
+    public function show(Request $request, $user_id)
+    {
+        $user = User::findOrFail($user_id);
+
+        if (!$user->image || !$user->image->filename) {
+            abort(404);
+        }
+
+        $filename = $user->image->filename;
+
+        if (!Storage::exists($filename)) {
+            abort(404);
+        }
+
+        return response()->file(Storage::path($filename));
     }
 
-    public function destroy($user_id) {
-        $user = User::find($user_id);
-        Storage::delete($user->image->filename);
-        ImageFile::where('filename', $user->image->filename)->delete();
+    public function destroy($user_id)
+    {
+        $user = User::findOrFail($user_id);
+
+        if ($user->image && $user->image->filename) {
+            $filename = $user->image->filename;
+            Storage::delete($filename);
+            ImageFile::where('filename', $filename)->delete();
+        }
+
         session()->flash('success', 'true');
+
         return back();
     }
 }

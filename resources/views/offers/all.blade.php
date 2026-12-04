@@ -87,7 +87,7 @@
                                     <div x-ref="tab" :style="handleToggle()"
                                         class="overflow-hidden max-h-0 duration-500 transition-all px-6">
 
-                                        <form id="search" action="{{ route('users.lehr', ['schulart' => $schulart]) }}" method="post">
+                                        <form id="search" action="{{ route('users.lehr.filter', ['schulart' => $schulart]) }}" method="post">
 
                                             @csrf
 

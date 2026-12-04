@@ -2,31 +2,26 @@
 
 namespace App\Http\Livewire;
 
-use Livewire\Component;
-
 use App\Models\User;
+use Livewire\Component;
 
 class Message extends Component
 {
-
-    public $search = '';
-    public $users;
+    public string $search = '';
 
     // Fügen Sie hier ihre Empfänger hinzu
-    public $receivers = '';
-    public $receiverids;
+    public string $receivers = '';
 
+    public mixed $receiverids = null;
 
     public function render()
     {
-        if(empty($this->search))
-        {
-            $this->users = User::where('vorname', $this->search)->get();
-        }
-        else 
-        {
-            $this->users = User::where('vorname', 'like', '%'.$this->search.'%')->get();
-        }
-        return view('livewire.message');
+        $users = $this->search === ''
+            ? User::where('vorname', '')->get()
+            : User::where('vorname', 'like', '%' . $this->search . '%')->get();
+
+        return view('livewire.message', [
+            'users' => $users,
+        ]);
     }
 }

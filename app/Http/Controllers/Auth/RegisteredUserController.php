@@ -40,50 +40,48 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'role' => ['required', Rule::in(['Lehr', 'Stud'])],
-            'email' => 'email:rfc,dns',
+        $role = $request->input('role');
+
+        $emailRules = ['required', 'string', 'email:rfc,dns', 'max:255'];
+        if ($role === 'Stud') {
+            $emailRules[] = 'regex:/^.+@(student.uni-augsburg|uni-a)\.de$/';
+        }
+
+        $validated = $request->validate([
+            'role' => ['required', 'string', Rule::in(['Lehr', 'Stud'])],
+            'email' => $emailRules,
             'password' => [
-                'required', 'confirmed', Password::min(10)
+                'required',
+                'confirmed',
+                Password::min(10)
                     ->numbers()
                     ->symbols()
                     ->mixedCase()
                     ->letters(),
             ],
             // 'user_agreement' => 'accepted',
-            'privacy_statement' => 'accepted'
+            'privacy_statement' => ['accepted'],
         ]);
 
+        User::where('email', $validated['email'])
+            ->whereNull('email_verified_at')
+            ->delete();
 
-        $role = $request->input('role');
-        if (in_array($role, ['Lehr', 'Stud'])) {
-            if ($role == 'Lehr') {
-                $request->validate(['email' => 'required|max:255']);
-            }
+        $user = User::create([
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'role' => $validated['role'],
+            // 'nutzungsbedingungen' => true,
+            'datenschutz' => true,
+        ]);
 
-            if ($role == 'Stud') {
-                $request->validate(['email' => ['required', 'regex:/^.+@(student.uni-augsburg|uni-a)\.de$/', 'max:255']]);
-            }
+        $user->assignRole($validated['role']);
 
-            $user = User::where('email', $request->email)->whereNull('email_verified_at')->first(); // null if not exist
-            if($user) {
-                $user->delete();
-            }
-            $user = User::create([
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-                'role' => $role,
-                // 'nutzungsbedingungen' => true,
-                'datenschutz' => true
-            ]);
-            $user->assignRole($role);
-        }
         event(new Registered($user));
-        
+
         Auth::login($user);
 
-        // Integration last_login_at 
-        $user = Auth::user();
+        // Integration last_login_at
         $user->timestamps = false;
         $user->last_login_at = now();
         $user->save();

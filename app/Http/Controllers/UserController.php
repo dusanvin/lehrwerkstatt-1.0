@@ -45,49 +45,45 @@ class UserController extends Controller
     }
 
 
-    // wenn admin einen user editiert und submittet
-    public function update(Request $request, $id)
-    {
-        $this->validate($request, [
-            'vorname' => 'required',
-            'nachname' => 'required',
-            'email' => 'required|email|unique:users,email,' . $id,
-            'password' => 'same:confirm-password',
-        ]);
+// wenn admin einen user editiert und submittet
+public function update(Request $request, $id)
+{
+    $validated = $request->validate([
+        'vorname' => ['required', 'string', 'max:255'],
+        'nachname' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email,' . $id],
+        'password' => ['nullable', 'same:confirm-password'],
+        'roles' => ['required', 'array', 'min:1'],
+        'roles.0' => ['required'],  // check ['roles' => [null]]
+    ]);
 
-        $input = $request->all();
+    $user = User::findOrFail($id);
 
-        if (!empty($input['password'])) {
-            $input['password'] = Hash::make($input['password']);
-        } else {
-            $input = Arr::except($input, array('password'));
-        }
+    $user->vorname = $validated['vorname'];
+    $user->nachname = $validated['nachname'];
+    $user->email = $validated['email'];
 
-        $user = User::find($id);
-
-        $user->vorname = $input['vorname'];
-        $user->nachname = $input['nachname'];
-        if (isset($input['password']))
-            $user->password = $input['password'];
-    
-        // nutzer soll genau 1 rolle haben
-        $user->role = $input['roles'][0];
-        DB::table('model_has_roles')->where('model_id', $id)->delete();
-        $user->assignRole($request->input('roles')[0]);
-
-        $user->save();
-
-        if (!empty($user->survey_data)) {
-            $user->survey_data->vorname = $input['vorname'];
-            $user->survey_data->nachname = $input['nachname'];
-            $user->save();
-        }
-
-
-
-        return redirect()->route('users.index')
-            ->with('success', 'Informationen erfolgreich aktualisiert.');
+    if (!empty($validated['password'])) {
+        $user->password = Hash::make($validated['password']);
     }
+
+    // Nutzer soll genau eine Rolle haben (ID als int für Spatie v6)
+    $roleValue = $request->input('roles')[0];
+    $roleForSpatie = is_numeric($roleValue) ? (int) $roleValue : $roleValue;
+
+    $user->role = $roleForSpatie;
+    $user->syncRoles([$roleForSpatie]);
+    $user->save();
+
+    if ($user->survey_data) {
+        $user->survey_data->vorname = $validated['vorname'];
+        $user->survey_data->nachname = $validated['nachname'];
+        $user->survey_data->save();
+    }
+
+    return redirect()->route('users.index')
+        ->with('success', 'Informationen erfolgreich aktualisiert.');
+}
 
 
     public function destroy($id)

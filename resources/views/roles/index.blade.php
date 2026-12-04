@@ -152,24 +152,6 @@
 
                                         @endcan
 
-                                        <!-- Rolle löschen -->
-
-                                        <!-- 
-
-                                        @can('role-delete')
-
-                                            {!! Form::open(['method' => 'DELETE','route' => ['roles.destroy', $role->id],'style'=>'display:inline']) !!}
-
-                                            {!! Form::submit('Löschen', ['class' => 'bg-transparent hover:bg-red-500 text-red-500 font-normal hover:text-white py-2 px-4 ml-6 rounded transition ease-in-out duration-150 focus:outline-none focus:ring ring-red-300 focus:border-red-300']) !!}
-
-                                            {!! Form::close() !!}
-
-                                        @endcan
-
-                                        -->
-
-                                        <!-- Rolle löschen -->
-
                                     </td>
 
                                 </tr>

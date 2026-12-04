@@ -135,8 +135,7 @@
 
                                         <span class="inline-block align-middle">
 
-                                            {{ $error }} Bitte löschen Sie zuerst Ihr Profilbild, bevor Sie ein neues
-                                            auswählen und hochladen.
+                                            {{ $error }}
 
                                         </span>
 
@@ -224,7 +223,6 @@
                                                             {{ Auth::user()->vorname }} {{ Auth::user()->nachname }}
                                                         @else
                                                             Konto
-                                                            <!--{{ Auth::user()->vorname }} {{ Auth::user()->nachname }} -->
                                                         @endif
 
                                                         <div>
@@ -317,7 +315,7 @@
 
                                                 <div class="text-white flex items-center">
 
-                                                    <img src="https://daz-buddies.digillab.uni-augsburg.de/img/avatar.jpg"
+                                                    <img src="https://lehrwerkstatt.digillab.uni-augsburg.de/img/avatar.jpg"
                                                         class="w-28 h-28 rounded-md object-cover border-gray-200">
 
                                                     <span
@@ -327,7 +325,6 @@
                                                             {{ Auth::user()->vorname }} {{ Auth::user()->nachname }}
                                                         @else
                                                             Konto
-                                                            <!--{{ Auth::user()->vorname }} {{ Auth::user()->nachname }} -->
                                                         @endif
 
                                                         <div>
@@ -367,6 +364,12 @@
 
                                                                 </form>
 
+                                                                @error('image')
+                                                                    <div class="mt-2 rounded border border-red-400 bg-red-100 px-3 py-2 text-sm text-red-700">
+                                                                        {{ $message }}
+                                                                    </div>
+                                                                @enderror
+
                                                             </div>
 
                                                         </div>
@@ -386,7 +389,9 @@
 
                             <!-- Profilbild -->
 
-                            {!! Form::model($user, ['method' => 'PATCH', 'route' => ['profiles.update', $user->id]]) !!}
+                            <form method="POST" action="{{ route('profiles.update', $user->id) }}">
+                                @csrf
+                                @method('PATCH')
 
                             <div class="bg-gray-800 p-8 rounded-md">
 
@@ -422,10 +427,11 @@
                                                 clip-rule="evenodd" />
                                         </svg>
 
-                                        {!! Form::text('email', null, [
-                                            'placeholder' => 'Email',
-                                            'class' => 'bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400',
-                                        ]) !!}
+                                        <input type="text"
+                                            name="email"
+                                            value="{{ old('email', $user->email) }}"
+                                            placeholder="Email"
+                                            class="bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400">
 
                                     </dd>
 
@@ -451,10 +457,10 @@
                                                 clip-rule="evenodd" />
                                         </svg>
 
-                                        {!! Form::password('password', [
-                                            'placeholder' => 'Passwort',
-                                            'class' => 'bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400',
-                                        ]) !!}
+                                        <input type="password"
+                                            name="password"
+                                            placeholder="Passwort"
+                                            class="bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400">
 
                                     </dd>
 
@@ -480,10 +486,10 @@
                                                 clip-rule="evenodd" />
                                         </svg>
 
-                                        {!! Form::password('confirm-password', [
-                                            'placeholder' => 'Passwort bestätigen',
-                                            'class' => 'bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400',
-                                        ]) !!}
+                                        <input type="password"
+                                            name="confirm-password"
+                                            placeholder="Passwort bestätigen"
+                                            class="bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400">
 
                                     </dd>
 
@@ -511,7 +517,7 @@
                                         </svg> --}}
                                         @if ($user->is_evaluable)
                                         <label class="bg-gray-700 px-2 py-2 ml-2 focus:text-gray-400">
-                                            {!! Form::checkbox('is_evaluable', 0, false) !!} Ich möchte derzeit für zukünftige Vorschläge nicht mehr im Auswahlverfahren berücksichtigt werden. Bisherige Vorschläge sind nicht betroffen.
+                                            <input type="checkbox" name="is_evaluable" value="0" @checked(old('is_evaluable', false) == 0 && false)> Ich möchte derzeit für zukünftige Vorschläge nicht mehr im Auswahlverfahren berücksichtigt werden. Bisherige Vorschläge sind nicht betroffen.
                                         </label>
                                         @else
                                             <div class="text-red-400"> Sie werden derzeit im Auswahlverfahren nicht mehr berücksichtigt. Um wieder teilzunehmen, bestätigen Sie bitte erneut Ihr Bewerbungsformular.</div>
@@ -583,7 +589,7 @@
 
                             </div>
 
-                                {!! Form::close() !!}
+                                </form>
 
                             </div>
 

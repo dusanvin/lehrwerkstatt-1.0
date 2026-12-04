@@ -106,29 +106,22 @@ class RoleController extends Controller
      */
 
     public function store(Request $request)
-
     {
-
-        $this->validate($request, [
-
-            'name' => 'required|unique:roles,name',
-
-            'permission' => 'required',
-
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:roles,name'],
+            'permission' => ['required', 'array', 'min:1'],
+            'permission.*' => ['required', 'integer', 'exists:permissions,id'],
         ]);
 
-    
+        $role = Role::create([
+            'name' => $validated['name'],
+        ]);
 
-        $role = Role::create(['name' => $request->input('name')]);
-
-        $role->syncPermissions($request->input('permission'));
-
-    
+        $permissionIds = array_map('intval', $validated['permission']);
+        $role->syncPermissions($permissionIds);
 
         return redirect()->route('roles.index')
-
-                        ->with('success','Role created successfully');
-
+            ->with('success', 'Role created successfully');
     }
 
     /**
@@ -212,35 +205,22 @@ class RoleController extends Controller
      */
 
     public function update(Request $request, $id)
-
     {
-
-        $this->validate($request, [
-
-            'name' => 'required',
-
-            'permission' => 'required',
-
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'permission' => ['required', 'array', 'min:1'],
+            'permission.*' => ['required', 'integer', 'exists:permissions,id'],
         ]);
 
-    
-
-        $role = Role::find($id);
-
-        $role->name = $request->input('name');
-
+        $role = Role::findOrFail($id);
+        $role->name = $validated['name'];
         $role->save();
 
-    
-
-        $role->syncPermissions($request->input('permission'));
-
-    
+        $permissionIds = array_map('intval', $validated['permission']);
+        $role->syncPermissions($permissionIds);
 
         return redirect()->route('roles.index')
-
-                        ->with('success','Role updated successfully');
-
+            ->with('success', 'Role updated successfully');
     }
 
     /**

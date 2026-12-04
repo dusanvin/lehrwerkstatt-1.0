@@ -80,7 +80,13 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getLandkreiseAsStringAttribute()
     {
-        return implode(', ', $this->survey_data->landkreise);
+        $landkreise = $this->survey_data->landkreise ?? null;
+
+        if (!is_array($landkreise) || empty($landkreise)) {
+            return '-';
+        }
+
+        return implode(', ', $landkreise);
     }
 
 
@@ -99,7 +105,7 @@ class User extends Authenticatable implements MustVerifyEmail
     public function getRoleName()
     {
         // $this->getRoleNames() from spatie permissions
-        switch ($this->getRoleNames()[0]) {
+        switch ($this->getRoleNames()->first()) {
             case 'Admin':
                 return 'Administration';
             case 'Moderierende':

@@ -76,9 +76,12 @@ public function update(Request $request, $id)
     $user->save();
 
     if ($user->survey_data) {
-        $user->survey_data->vorname = $validated['vorname'];
-        $user->survey_data->nachname = $validated['nachname'];
-        $user->survey_data->save();
+        $surveyData = $user->survey_data;
+        $surveyData->vorname = $validated['vorname'];
+        $surveyData->nachname = $validated['nachname'];
+
+        $user->survey_data = $surveyData;
+        $user->save();
     }
 
     return redirect()->route('users.index')

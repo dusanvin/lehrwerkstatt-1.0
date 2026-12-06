@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -86,6 +85,6 @@ class RegisteredUserController extends Controller
         $user->last_login_at = now();
         $user->save();
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect()->intended('/profile/edit');
     }
 }

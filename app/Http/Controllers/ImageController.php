@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
-use Intervention\Image\Geometry\Position;
+use Intervention\Image\Alignment;
 use Throwable;
 
 class ImageController extends Controller
@@ -48,8 +48,8 @@ class ImageController extends Controller
             $fullPath = Storage::path($filename);
 
             $manager = new ImageManager(new Driver());
-            $img = $manager->read($fullPath);
-            $img->coverDown(300, 300, Position::Center);
+            $img = $manager->decodePath($fullPath);
+            $img->coverDown(300, 300, Alignment::CENTER);
             $img->save($fullPath);
 
             ImageFile::updateOrCreate(

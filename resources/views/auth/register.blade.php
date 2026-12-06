@@ -130,22 +130,6 @@
 
             <!-- Rolle -->
 
-            <!-- Nutzungsbedingungen -->
-
-            <!-- <div class="mt-4">
-
-                <div class="block text-sm text-gray-700">
-
-                    <input id="user_agreement" type="checkbox" name="user_agreement">
-
-                    Ich habe die <a href="https://digillab.uni-augsburg.de/wp-content/uploads/2023/01/Verbindliche_TN-Bedingungen_UniA_2023.pdf" class="hover:underline text-yellow-600">Nutzungsbedingungen</a> gelesen und erkläre mich damit einverstanden.*
-
-                </div>
-
-            </div> -->
-
-            <!-- Nutzungsbedingungen -->
-
             <!-- Datenschutzerklärung -->
 
             <div class="mt-4">
@@ -154,7 +138,7 @@
 
                     <input id="privacy_statement" type="checkbox" name="privacy_statement">
 
-                        Ich bestätige, dass ich die verlinkten <a href="https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzhinweise/" class="hover:underline text-yellow-600">Datenschutzhinweise</a> sowie die <a href="https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzrechtliche-einwilligungserklarung/" class="hover:underline text-yellow-600">datenschutzrechtliche Einwilligungserklärung</a> zur Kenntnis genommen habe, und willige in die Verarbeitung und Speicherung meiner Daten im Rahmen der Lehr:werkstatt ein.*
+                        Ich bestätige, dass ich die verlinkten <a href="{{ config('site_vars.datenschutzhinweise') }}" class="hover:underline text-yellow-600">Datenschutzhinweise</a> sowie die <a href="https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzrechtliche-einwilligungserklarung/" class="hover:underline text-yellow-600">datenschutzrechtliche Einwilligungserklärung</a> zur Kenntnis genommen habe, und willige in die Verarbeitung und Speicherung meiner Daten im Rahmen der Lehr:werkstatt ein.*
 
                 </div>
 

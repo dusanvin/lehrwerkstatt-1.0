@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Geometry\Position;
 use Throwable;
 
 class ImageController extends Controller
@@ -45,10 +47,9 @@ class ImageController extends Controller
 
             $fullPath = Storage::path($filename);
 
-            $img = Image::make($fullPath);
-            $img->fit(300, 300, function ($constraint) {
-                $constraint->upsize();
-            }, 'center');
+            $manager = new ImageManager(new Driver());
+            $img = $manager->read($fullPath);
+            $img->coverDown(300, 300, Position::Center);
             $img->save($fullPath);
 
             ImageFile::updateOrCreate(

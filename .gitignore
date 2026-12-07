@@ -15,6 +15,6 @@ storage/*.key
 Homestead.yaml
 Homestead.json
 /.vagrant
-
+public/build
 public/js/*.min.js
 public/img

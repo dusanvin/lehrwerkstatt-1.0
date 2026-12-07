@@ -7,8 +7,7 @@
 
     <title>{{ Config::get('site_vars.platformName1') }}{{ Config::get('site_vars.platformName2') }} -
         {{ Config::get('site_vars.welcomeString1') }} {{ Config::get('site_vars.welcomeString2') }}</title>
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/app.css') }}">
-
+    @vite(['resources/css/app.css'])
 </head>
 
 <body style="">

@@ -93,14 +93,14 @@
 
                     			<div class="hidden relative sm:block">
 							    	<img src="{{ url('images/show/'.$id) }}" class="w-12 h-12 rounded-full object-cover border-gray-200 ring-2 ring-gray-300 p-1">
-							    	<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
+							    	<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-1 border-white dark:border-gray-800 rounded-full"></span>
 								</div>
 
                     		@else
 
 								<div class="hidden relative sm:block">
-							    	<img src="https://daz-buddies.digillab.uni-augsburg.de/img/avatar.jpg" class="w-12 h-12 rounded-full object-cover border-gray-200 ring-gray-300 p-1">
-							    	<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
+							    	<img src="https://lehrwerkstatt.digillab.uni-augsburg.de/img/avatar.jpg" class="w-12 h-12 rounded-full object-cover border-gray-200 ring-gray-300 p-1">
+							    	<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-1 border-white dark:border-gray-800 rounded-full"></span>
 								</div>                    		
 
                     		@endif

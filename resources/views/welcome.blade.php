@@ -8,23 +8,8 @@
 
         <title>{{ Config::get('site_vars.platformName1') }}{{ Config::get('site_vars.platformName2') }} - {{ Config::get('site_vars.welcomeString1') }} {{ Config::get('site_vars.welcomeString2') }}</title>
 
-        <!-- Styles -->
-
-        <style>
-
-            body {
-                font-family: 'Nunito', sans-serif;
-            }
-
-        </style>
-
-        <!--CSS        
-
-        <link rel="stylesheet" href="https://tailwindui.com/css/components-v2.css?id=f3889d577d4cc5a215ba"> -->
         <link rel="icon" href="{{ url('img/favicon.png') }}">
-        <link rel="stylesheet" type="text/css" href="{{ asset('css/app.css') }}">
-
-        <!--CSS -->
+        @vite(['resources/css/app.css'])
 
     </head>
 

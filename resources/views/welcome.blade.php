@@ -156,12 +156,7 @@
 
         @include('layouts.footer')
     
-
-        <!-- JS -->
-
-        <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.7.0/dist/alpine.min.js" defer=""></script>
-
-        <!-- JS -->
+        @vite(['resources/js/app.js'])
 
     </body>
 

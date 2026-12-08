@@ -2,8 +2,7 @@
 
 @section('content')
 
-<script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
-
+@vite(['resources/js/app.js'])
 <div class="flex flex-row h-full mx-0 sm:mx-5 mt-1 sm:mt-10 mb-1 sm:mb-10">
 
     <!-- Nav -->

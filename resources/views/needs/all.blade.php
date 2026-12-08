@@ -1,8 +1,7 @@
 @extends ('layouts.app')
 
 @section('content')
-    <script defer src="https://unpkg.com/alpinejs@3.2.3/dist/cdn.min.js"></script>
-
+    @vite(['resources/js/app.js'])
     <div class="flex flex-row h-full mx-0 sm:mx-5 mt-1 sm:mt-10 mb-1 sm:mb-10">
 
         <!-- Nav -->

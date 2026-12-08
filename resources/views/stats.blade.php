@@ -718,456 +718,457 @@
 
         </div>
 
-        <!-- Resources -->
-
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-        <!-- Resources -->
-
+        @vite(['resources/js/app.js'])
         <script type="text/javascript">
-            // SECOND
 
-            data = {
-                labels: [
-                    @for ($i = 12; $i > 0; $i--)
-                        '{{ $recent_month_names[$i] }}',
-                    @endfor
-                ],
-                datasets: [{
+            document.addEventListener('DOMContentLoaded', () => {
+
+                // SECOND
+
+                data = {
+                    labels: [
+                        @for ($i = 12; $i > 0; $i--)
+                            '{{ $recent_month_names[$i] }}',
+                        @endfor
+                    ],
+                    datasets: [{
+                            label: 'Lehrkräfte',
+                            data: [
+                                @for ($i = 12; $i > 0; $i--)
+                                    {{ $lehr_registrations_recent_months[$i] }},
+                                @endfor
+                            ],
+                            backgroundColor: 'rgba(255,255,255, 0.6)',
+                            borderColor: "rgba(255,255,255, 0.6)",
+                            tension: 0.3,
+                            pointStyle: 'line',
+                            fill: false
+                        },
+                        {
+                            label: 'Studierende',
+                            data: [
+                                @for ($i = 12; $i > 0; $i--)
+                                    {{ $stud_registrations_recent_months[$i] }},
+                                @endfor
+                            ],
+                            backgroundColor: 'rgba(88, 28, 135, 173, 0.8)',
+                            borderColor: "rgba(88, 28, 135, 0.8)",
+                            tension: 0.3,
+                            pointStyle: 'line',
+                            fill: false,
+                            stack: 'Stack 1',
+                        },
+                    ]
+                };
+
+                config = {
+                    type: 'line',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        labels: {
+                            color: "white",
+                        },
+                        plugins: {
+                            title: {
+                                display: false
+                            },
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                        },
+                        scales: {
+                            x: {
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                },
+                                stacked: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            },
+                            y: {
+                                stacked: true,
+                                min: 0,
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            }
+                        }
+                    }
+                };
+
+                var myChart = new Chart(
+                    document.getElementById('second'),
+                    config
+                );
+
+
+
+                // THIRD
+
+                data = {
+                    labels: ['Lehrkräfte', 'Studierende'],
+                    datasets: [{
+                        label: 'Registrierte Nutzer (laufender Monat)',
+                        data: [{{ $lehr_registrations_current_month }}, {{ $stud_registrations_current_month }}],
+                        backgroundColor: ['rgba(255, 255, 255, 0.7)', 'rgba(12, 74, 110, 0.6)']
+                    }]
+                };
+
+                config = {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        labels: {
+                            color: "white",
+                        },
+                        plugins: {
+                            title: {
+                                display: false
+                            },
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                        },
+                        scales: {
+                            x: {
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                },
+                                stacked: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            },
+                            y: {
+                                stacked: true,
+                                min: 0,
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            }
+                        }
+                    }
+                };
+
+                var myChart = new Chart(
+                    document.getElementById('third'),
+                    config
+                );
+
+
+                // FOURTH
+
+                data = {
+                    labels: ['Lehrkräfte', 'Studierende'],
+                    datasets: [{
+                            label: 'Unvollständig',
+                            data: [{{ $lehr_incomplete_form }}, {{ $stud_incomplete_form }}],
+                            backgroundColor: 'rgba(255, 255, 255, 0.7)',
+                            borderColor: "rgba(255,255,255, 0.6)",
+                            borderWidth: 2,
+                            borderRadius: 2,
+                            stack: 'Stack 0',
+                        },
+                        {
+                            label: 'Vollständig',
+                            data: [{{ $lehr_complete_form }}, {{ $stud_complete_form }}],
+                            backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                            borderColor: 'rgba(0, 0, 0, 0.7)',
+                            borderWidth: 2,
+                            borderRadius: 2,
+                            stack: 'Stack 1',
+                        },
+                    ]
+                };
+
+                config = {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        plugins: {
+                            title: {
+                                display: false
+                            },
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                }
+                            }
+                        },
+                        labels: {
+                            color: "white", // not 'fontColor:' anymore
+                            // fontSize: 18  // not 'fontSize:' anymore
+                        },
+                        responsive: true,
+                        interaction: {
+                            intersect: false,
+                        },
+                        scales: {
+                            x: {
+                                stacked: true,
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            },
+                            y: {
+                                stacked: true,
+                                min: 0,
+                                ticks: {
+                                    stepSize: 1,
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            }
+                        }
+                    }
+                };
+
+                var myChart = new Chart(
+                    document.getElementById('fourth'),
+                    config
+                );
+
+
+                // FIFTH
+
+                data = {
+                    labels: ['Grundschule', 'Mittelschule', 'Realschule', 'Gymnasium'],
+                    datasets: [{
+                            label: 'Lehrkräfte',
+                            data: [{{ $lehr_grundschule }}, {{$lehr_mittelschule}}, {{ $lehr_realschule }}, {{ $lehr_gymnasium }}],
+                            stack: 'Stack 0',
+                            backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                            borderColor: 'rgba(255,255,255,0.8)',
+                            borderWidth: 2,
+                            borderRadius: 2,
+                        },
+                        {
+                            label: 'Studierende',
+                            data: [{{ $stud_grundschule }}, {{$stud_mittelschule}}, {{ $stud_realschule }}, {{ $stud_gymnasium }}],
+                            stack: 'Stack 1',
+                            backgroundColor: 'rgba(131, 24, 67, 1)',
+                            borderColor: 'rgba(131, 24, 67, 1)',
+                            borderWidth: 2,
+                            borderRadius: 2,
+                        },
+                    ]
+                };
+
+                config = {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        plugins: {
+                            title: {
+                                display: false
+                            },
+                        },
+                        labels: {
+                            color: "white", // not 'fontColor:' anymore
+                            // fontSize: 18  // not 'fontSize:' anymore
+                        },
+                        responsive: true,
+                        interaction: {
+                            intersect: false,
+                        },
+                        scales: {
+                            x: { // not 'xAxes: [{' anymore (not an array anymore)
+
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            },
+                            y: {
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            }
+                        }
+                    }
+                };
+
+                var myChart = new Chart(
+                    document.getElementById('fifth'),
+                    config
+                );
+
+
+                // SIXTH - Landkreise (Studierende)
+
+                data = {
+                    labels: [
+                        @foreach ($lehr_landkreise as $landkreis => $value)
+                            '{{ $landkreis }}',
+                        @endforeach
+                    ],
+                    datasets: [{
                         label: 'Lehrkräfte',
                         data: [
-                            @for ($i = 12; $i > 0; $i--)
-                                {{ $lehr_registrations_recent_months[$i] }},
-                            @endfor
+                            @foreach ($lehr_landkreise as $lehr_landkreis)
+                                {{ $lehr_landkreis }},
+                            @endforeach
                         ],
-                        backgroundColor: 'rgba(255,255,255, 0.6)',
-                        borderColor: "rgba(255,255,255, 0.6)",
-                        tension: 0.3,
-                        pointStyle: 'line',
-                        fill: false
-                    },
-                    {
+                        backgroundColor: 'rgba(255,255,255,0.8)',
+                        borderColor: 'rgba(255,255,255,0.8)',
+                        borderWidth: 2,
+                        borderRadius: 2,
+                    }, ]
+                };
+
+                config = {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: "white", // not 'fontColor:' anymore
+                                    // fontSize: 18  // not 'fontSize:' anymore
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { // not 'yAxes: [{' anymore (not an array anymore)
+                                ticks: {
+                                    color: "white", // not 'fontColor:' anymore
+                                    // fontSize: 18,
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            },
+                            x: { // not 'xAxes: [{' anymore (not an array anymore)
+                                ticks: {
+                                    color: "white",
+                                    barThickness: 2,
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
+                            }
+                        }
+                    }
+                };
+
+                var myChart = new Chart(
+                    document.getElementById('sixth'),
+                    config
+                );
+
+                // SEVENTH - Landkreise (Studierende)
+
+                data = {
+                    labels: [
+                        @foreach ($stud_landkreise as $landkreis => $value)
+                            '{{ $landkreis }}',
+                        @endforeach
+                    ],
+                    datasets: [{
                         label: 'Studierende',
                         data: [
-                            @for ($i = 12; $i > 0; $i--)
-                                {{ $stud_registrations_recent_months[$i] }},
-                            @endfor
+                            @foreach ($stud_landkreise as $stud_landkreis)
+                                {{ $stud_landkreis }},
+                            @endforeach
                         ],
-                        backgroundColor: 'rgba(88, 28, 135, 173, 0.8)',
-                        borderColor: "rgba(88, 28, 135, 0.8)",
-                        tension: 0.3,
-                        pointStyle: 'line',
-                        fill: false,
-                        stack: 'Stack 1',
-                    },
-                ]
-            };
-
-            config = {
-                type: 'line',
-                data: data,
-                options: {
-                    responsive: true,
-                    labels: {
-                        color: "white",
-                    },
-                    plugins: {
-                        title: {
-                            display: false
-                        },
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                            }
-                        }
-                    },
-                    interaction: {
-                        intersect: false,
-                    },
-                    scales: {
-                        x: {
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)'
-                            },
-                            stacked: true,
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        },
-                        y: {
-                            stacked: true,
-                            min: 0,
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                stepSize: 1,
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        }
-                    }
-                }
-            };
-
-            var myChart = new Chart(
-                document.getElementById('second'),
-                config
-            );
-
-
-
-            // THIRD
-
-            data = {
-                labels: ['Lehrkräfte', 'Studierende'],
-                datasets: [{
-                    label: 'Registrierte Nutzer (laufender Monat)',
-                    data: [{{ $lehr_registrations_current_month }}, {{ $stud_registrations_current_month }}],
-                    backgroundColor: ['rgba(255, 255, 255, 0.7)', 'rgba(12, 74, 110, 0.6)']
-                }]
-            };
-
-            config = {
-                type: 'bar',
-                data: data,
-                options: {
-                    responsive: true,
-                    labels: {
-                        color: "white",
-                    },
-                    plugins: {
-                        title: {
-                            display: false
-                        },
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                            }
-                        }
-                    },
-                    interaction: {
-                        intersect: false,
-                    },
-                    scales: {
-                        x: {
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)'
-                            },
-                            stacked: true,
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        },
-                        y: {
-                            stacked: true,
-                            min: 0,
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        }
-                    }
-                }
-            };
-
-            var myChart = new Chart(
-                document.getElementById('third'),
-                config
-            );
-
-
-            // FOURTH
-
-            data = {
-                labels: ['Lehrkräfte', 'Studierende'],
-                datasets: [{
-                        label: 'Unvollständig',
-                        data: [{{ $lehr_incomplete_form }}, {{ $stud_incomplete_form }}],
-                        backgroundColor: 'rgba(255, 255, 255, 0.7)',
-                        borderColor: "rgba(255,255,255, 0.6)",
-                        borderWidth: 2,
-                        borderRadius: 2,
-                        stack: 'Stack 0',
-                    },
-                    {
-                        label: 'Vollständig',
-                        data: [{{ $lehr_complete_form }}, {{ $stud_complete_form }}],
-                        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                        borderColor: 'rgba(0, 0, 0, 0.7)',
-                        borderWidth: 2,
-                        borderRadius: 2,
-                        stack: 'Stack 1',
-                    },
-                ]
-            };
-
-            config = {
-                type: 'bar',
-                data: data,
-                options: {
-                    plugins: {
-                        title: {
-                            display: false
-                        },
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                            }
-                        }
-                    },
-                    labels: {
-                        color: "white", // not 'fontColor:' anymore
-                        // fontSize: 18  // not 'fontSize:' anymore
-                    },
-                    responsive: true,
-                    interaction: {
-                        intersect: false,
-                    },
-                    scales: {
-                        x: {
-                            stacked: true,
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        },
-                        y: {
-                            stacked: true,
-                            min: 0,
-                            ticks: {
-                                stepSize: 1,
-                                color: 'rgba(255, 255, 255, 0.7)'
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        }
-                    }
-                }
-            };
-
-            var myChart = new Chart(
-                document.getElementById('fourth'),
-                config
-            );
-
-
-            // FIFTH
-
-            data = {
-                labels: ['Grundschule', 'Mittelschule', 'Realschule', 'Gymnasium'],
-                datasets: [{
-                        label: 'Lehrkräfte',
-                        data: [{{ $lehr_grundschule }}, {{$lehr_mittelschule}}, {{ $lehr_realschule }}, {{ $lehr_gymnasium }}],
-                        stack: 'Stack 0',
                         backgroundColor: 'rgba(255, 255, 255, 0.8)',
                         borderColor: 'rgba(255,255,255,0.8)',
                         borderWidth: 2,
                         borderRadius: 2,
-                    },
-                    {
-                        label: 'Studierende',
-                        data: [{{ $stud_grundschule }}, {{$stud_mittelschule}}, {{ $stud_realschule }}, {{ $stud_gymnasium }}],
-                        stack: 'Stack 1',
-                        backgroundColor: 'rgba(131, 24, 67, 1)',
-                        borderColor: 'rgba(131, 24, 67, 1)',
-                        borderWidth: 2,
-                        borderRadius: 2,
-                    },
-                ]
-            };
+                    }]
+                };
 
-            config = {
-                type: 'bar',
-                data: data,
-                options: {
-                    plugins: {
-                        title: {
-                            display: false
-                        },
-                    },
-                    labels: {
-                        color: "white", // not 'fontColor:' anymore
-                        // fontSize: 18  // not 'fontSize:' anymore
-                    },
-                    responsive: true,
-                    interaction: {
-                        intersect: false,
-                    },
-                    scales: {
-                        x: { // not 'xAxes: [{' anymore (not an array anymore)
-
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                stepSize: 1,
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
+                config = {
+                    type: 'bar',
+                    data: data,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                labels: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                }
                             }
                         },
-                        y: {
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                stepSize: 1,
-                                beginAtZero: true
+                        scales: {
+                            y: { // not 'yAxes: [{' anymore (not an array anymore)
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
                             },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
+                            x: { // not 'xAxes: [{' anymore (not an array anymore)
+
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    stepSize: 1,
+                                    beginAtZero: true
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.2)'
+                                }
                             }
                         }
                     }
-                }
-            };
+                };
 
-            var myChart = new Chart(
-                document.getElementById('fifth'),
-                config
-            );
+                var myChart = new Chart(
+                    document.getElementById('seventh'),
+                    config
+                );
 
-
-            // SIXTH - Landkreise (Studierende)
-
-            data = {
-                labels: [
-                    @foreach ($lehr_landkreise as $landkreis => $value)
-                        '{{ $landkreis }}',
-                    @endforeach
-                ],
-                datasets: [{
-                    label: 'Lehrkräfte',
-                    data: [
-                        @foreach ($lehr_landkreise as $lehr_landkreis)
-                            {{ $lehr_landkreis }},
-                        @endforeach
-                    ],
-                    backgroundColor: 'rgba(255,255,255,0.8)',
-                    borderColor: 'rgba(255,255,255,0.8)',
-                    borderWidth: 2,
-                    borderRadius: 2,
-                }, ]
-            };
-
-            config = {
-                type: 'bar',
-                data: data,
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                color: "white", // not 'fontColor:' anymore
-                                // fontSize: 18  // not 'fontSize:' anymore
-                            }
-                        }
-                    },
-                    scales: {
-                        y: { // not 'yAxes: [{' anymore (not an array anymore)
-                            ticks: {
-                                color: "white", // not 'fontColor:' anymore
-                                // fontSize: 18,
-                                stepSize: 1,
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        },
-                        x: { // not 'xAxes: [{' anymore (not an array anymore)
-                            ticks: {
-                                color: "white",
-                                barThickness: 2,
-                                stepSize: 1,
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        }
-                    }
-                }
-            };
-
-            var myChart = new Chart(
-                document.getElementById('sixth'),
-                config
-            );
-
-            // SEVENTH - Landkreise (Studierende)
-
-            data = {
-                labels: [
-                    @foreach ($stud_landkreise as $landkreis => $value)
-                        '{{ $landkreis }}',
-                    @endforeach
-                ],
-                datasets: [{
-                    label: 'Studierende',
-                    data: [
-                        @foreach ($stud_landkreise as $stud_landkreis)
-                            {{ $stud_landkreis }},
-                        @endforeach
-                    ],
-                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
-                    borderColor: 'rgba(255,255,255,0.8)',
-                    borderWidth: 2,
-                    borderRadius: 2,
-                }]
-            };
-
-            config = {
-                type: 'bar',
-                data: data,
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                            }
-                        }
-                    },
-                    scales: {
-                        y: { // not 'yAxes: [{' anymore (not an array anymore)
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                stepSize: 1,
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        },
-                        x: { // not 'xAxes: [{' anymore (not an array anymore)
-
-                            ticks: {
-                                color: 'rgba(255, 255, 255, 0.7)',
-                                stepSize: 1,
-                                beginAtZero: true
-                            },
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.2)'
-                            }
-                        }
-                    }
-                }
-            };
-
-            var myChart = new Chart(
-                document.getElementById('seventh'),
-                config
-            );
+            });
+            
         </script>
 
     </body>

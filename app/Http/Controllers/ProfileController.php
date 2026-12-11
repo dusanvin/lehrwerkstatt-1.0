@@ -81,14 +81,35 @@ class ProfileController extends Controller
      */
     public function edit()
     {
+        if (!auth()->check()) {
+            return redirect()->route('login');
+        }
+
         $user = auth()->user();
-        if ($user->role == 'Lehr' || $user->role == 'Stud') {
+
+        $allowedRoles = ['Admin', 'Lehr', 'Moderierende', 'Stud'];
+        $role = null;
+
+        foreach ($allowedRoles as $candidate) {
+            if ($user->hasRole($candidate)) {
+                $role = $candidate;
+                break;
+            }
+        }
+
+        if (!$role) {
+            abort(403, 'Keine gültige Rolle für den Fragebogen hinterlegt.');
+        }
+
+        $attention = '';
+
+        if ($role === 'Lehr' || $role === 'Stud') {
             if ($user->survey_data->bestaetigung ?? false) {
                 $attention = 'Die Bewerbung für den aktuellen Jahrgang '.config('site_vars.jahrgang').' liegt uns vor. Sie können Angaben korrigieren, während Sie das Formular durchgehen. Bitte beachten Sie, dass Pflichtfelder weiterhin ausgefüllt sein und Änderungen anschließend bestätigt werden müssen, bevor diese wirksam werden können.';
             } else {
                 $attention = 'Zum aktuellen Jahrgang '.config('site_vars.jahrgang').' liegt uns keine vollständige Bewerbung vor. Bitte füllen Sie das Bewerbungsformular vollständig aus und klicken Sie am Ende auf "Abschließen", um am Bewerbungsverfahren '.config('site_vars.jahrgang').' teilzunehmen. <br> <br> Falls Sie das Formular bereits ausgefüllt haben, ist ein Großteil Ihrer Daten noch gespeichert. Bitte ergänzen Sie die fehlenden Daten und Haken und klicken Sie auf "Abschließen", um das Formular erneut einzureichen.';
             }
-        } elseif ($user->role == 'Moderierende') {
+        } elseif ($role === 'Moderierende') {
             if (!isset($user->survey_data)) {
                 $attention = 'Bitte vervollständigen Sie die Daten.';
             } elseif (!isset($user->survey_data->schulart)) {
@@ -96,12 +117,15 @@ class ProfileController extends Controller
             } else {
                 $attention = 'Hier können Sie Ihre Daten korrigieren.';
             }
-        } elseif ($user->role == 'Admin') {
-                $attention = $user->survey_data ? 'Hier können Sie Ihre Daten korrigieren.' : 'Bitte vervollständigen Sie die Daten.';
+        } elseif ($role === 'Admin') {
+            $attention = $user->survey_data ? 'Hier können Sie Ihre Daten korrigieren.' : 'Bitte vervollständigen Sie die Daten.';
         }
 
-        return view('surveys.' . lcfirst($user->role), ['attention' => $attention, 'user' => $user]);
-
+        return view('survey.edit', [
+            'role' => $role,
+            'attention' => $attention,
+            'user' => $user,
+        ]);
     }
 
     public function account()

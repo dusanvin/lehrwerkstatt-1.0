@@ -28,28 +28,14 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-/* Log */
-Route::get('/log', function () {
-    return view('layouts.content');
-});
-
-/* FAQ */
-Route::get('/faq', function () {
-    return view('faq');
-});
-
-/* Näheres zum digi:match */
-Route::get('/about', function () {
-    return view('about');
+Route::get('/changelog', function () {
+    return view('changelog');
 });
 
 
 /*--------------------------------------------------------------------------*/
 /* Nach Verifizierung */
 Route::middleware(['auth', 'verified'])->group(function () {
-
-    /* Datum auswählen bei Angebot/Bedarf */
-    Route::get('/datepicker', [DateController::class, 'index']);
 
     
     /* Bewerbungsformular */

@@ -1,20 +1,5 @@
 <?php
 
-/*
-
-Access in Controller via: Config::get('site_vars.supportEmail') 
-Access in view via: {{ Config::get('site_vars.welcomeString1') }}
-
-Lookup:
-https://stackoverflow.com/questions/25189427/global-variable-for-all-controller-and-views
-
-return [
-    'supportEmail' => 'email@gmail.com',
-    'adminEmail' => 'admin@sitename.com'
-];
-
-*/
-
 return [
 
 	/* header.blade.php */
@@ -23,17 +8,17 @@ return [
 
     /* maintenance */
     'jahrgang' => '2025/26',
-    'host' => 'https://lehrwerkstatt.digillab.uni-augsburg.de',
+    'host' => env('APP_URL'),
     'datenschutzhinweise' => 'https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzhinweise/',
     'datenschutz_einwilligung' => 'https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzrechtliche-einwilligungserklarung/',
-    'teilnahmebedingungen' => 'https://lehrwerkstatt.digillab.uni-augsburg.de/Verbindliche_TN-Bedingungen_UniA_2025.pdf',
+    'teilnahmebedingungen' => '/Verbindliche_TN-Bedingungen_UniA_2025.pdf',
 
 
 
     /* welcome.blade.php*/
     'welcomeString1' => 'Finden Sie Ihre*n',
     'welcomeString2' => 'Tandempartner*in',
-    'welcomeImg' => '../img/Lehrwerkstatt_Puzzle.jpg',
+    'welcomeImg' => '/img/Lehrwerkstatt_Puzzle.jpg',
 
     /* footer.blade.php */
     'adminEmail' => 'admin@sitename.com',
@@ -89,7 +74,5 @@ return [
 
     /* components/auth-card.blade.php */
     'backgroundImageAuth' => '../img/lehr_login.jpg',
-
-    'adminEmail' => 'admin@sitename.com'
 ];
 

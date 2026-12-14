@@ -8,7 +8,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'digi:match') }}</title>
+        <title>{{ config('app.name') }}</title>
         <style type="text/css">
             li:hover {
                 /*background-color: #EDF2F7 !important;*/
@@ -413,9 +413,9 @@
                                         <p
                                             class="px-6 py-3 border-b border-gray-200 bg-gray-700 text-left text-xs leading-4 font-medium text-gray-400 rounded-t-lg tracking-wider uppercase font-bold">
                                             Auflistung der unvermittelten
-                                            @if ($role == 'Lehr')
+                                            @if ($role === \App\Enums\UserRole::Lehr->value)
                                                 Lehrkräfte
-                                            @elseif ($role == 'Stud')
+                                            @elseif ($role === \App\Enums\UserRole::Stud->value)
                                                 Studierende
                                             @endif
                                         </p>
@@ -436,9 +436,9 @@
 
                                                         <p class="text-xs sm:text-sm leading-5 text-gray-400">
 
-                                                            @if ($role == 'Lehr')
+                                                            @if ($role === App\Enums\UserRole::Lehr->value)
                                                                 Lehrkräfte
-                                                            @elseif ($role == 'Stud')
+                                                            @elseif ($role === App\Enums\UserRole::Stud->value)
                                                                 Studierende
                                                             @endif
 
@@ -465,13 +465,6 @@
                                                         @php
                                                             $varName = 'available'.$role.$schulart;
                                                         @endphp
-
-                                                        <script>
-                                                            var {{ $varName }} = "{{ $users->toJson() }}";
-                                                            var {{ $varName }} = {{ $varName }}.split('&quot;').join('\"');
-                                                            var {{ $varName }} = {{ $varName }}.replaceAll("&#039;", "\'").replaceAll("&lt;", "\<").replaceAll("&gt;", "\>").replaceAll("\\", "");
-                                                            var {{ $varName }} = JSON.parse({{ $varName }});
-                                                        </script>
 
                                                         <a onclick="export{{ $role }}CSV('{{ $varName }}')"
                                                             id="{{ $varName }}" href="#"
@@ -564,20 +557,6 @@
 
                                             <div class="text-xs sm:text-sm leading-5 font-medium text-white flex">
 
-                                                <script>
-                                                    var matchings = "{{ $matchings->toJson() }}";
-                                                    var matchings = matchings.split('&quot;').join('\"');
-                                                    var matchings = matchings.replaceAll("&#039;", "\'").replaceAll("&lt;", "\<").replaceAll("&gt;", "\>").replaceAll(
-                                                        "\\", "");
-                                                    // var matchings = matchings.replaceAll("\\", "");
-                                                    var matchings = JSON.parse(matchings);
-                                                    console.log(matchings);
-
-                                                    var accepted_matchings_count = "{{ $accepted_matchings_count }}";
-                                                    var notified_matchings_count = "{{ $notified_matchings_count }}";
-                                                    var declined_matchings_count = "{{ $declined_matchings_count }}";
-                                                </script>
-
                                                 <a onclick="exportMatchingsCSV()" id="csv_link_matchings" href="#"
                                                     class="text-sm flex items-center justify-center px-3 py-2 space-x-2 text-white transition-colors duration-200 transform bg-indigo-500 rounded-md dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:bg-indigo-700 hover:bg-indigo-600 focus:outline-none focus:bg-indigo-500 focus:ring focus:ring-indigo-300 focus:ring-opacity-50 max-h-9 transform duration-150 hover:scale-105 transition-colors">
 
@@ -641,9 +620,9 @@
 
                                                     <p class="text-xs sm:text-sm leading-5 text-gray-400">
 
-                                                        @if ($role == 'Lehr')
+                                                        @if ($role === \App\Enums\UserRole::Lehr->value)
                                                             Lehrkräfte
-                                                        @elseif ($role == 'Stud')
+                                                        @elseif ($role === \App\Enums\UserRole::Stud->value)
                                                             Studierende
                                                         @endif
 
@@ -660,13 +639,6 @@
                                                     @php
                                                         $varName = 'registered'.$role;
                                                     @endphp
-
-                                                    <script>
-                                                        var {{ $varName }} = "{{ $users->toJson() }}";
-                                                        var {{ $varName }} = {{ $varName }}.split('&quot;').join('\"');
-                                                        var {{ $varName }} = {{ $varName }}.replaceAll("&#039;", "\'").replaceAll("&lt;", "\<").replaceAll("&gt;", "\>").replaceAll("\\", "");
-                                                        var {{ $varName }} = JSON.parse({{ $varName }});
-                                                    </script>
 
                                                     <a onclick="export{{ $role }}CSV('{{ $varName }}')"
                                                         id="{{ $varName }}" href="#"

@@ -241,7 +241,7 @@
 
                                             <input
                                                 type="password"
-                                                name="confirm-password"
+                                                name="password_confirmation"
                                                 placeholder="Passwort bestätigen"
                                                 class="w-full px-2 py-2 ml-2 border-b-2 border-gray-200 focus:outline-none focus:text-gray-900 transition ease-in-out duration-500"
                                             >
@@ -266,16 +266,15 @@
                                             </svg>
 
                                             <select
-                                                name="roles[]"
-                                                multiple
+                                                name="role"
                                                 class="w-full px-2 py-2 ml-2 border-b-2 border-gray-200 focus:outline-none focus:text-gray-900 transition ease-in-out duration-500"
                                             >
-                                                @foreach($roles as $roleKey => $roleLabel)
+                                                @foreach (\App\Enums\UserRole::cases() as $role)
                                                     <option
-                                                        value="{{ $roleKey }}"
-                                                        @selected(in_array((string) $roleKey, array_map('strval', old('roles', []))))
+                                                        value="{{ $role->value }}"
+                                                        @selected(old('role') === $role->value)
                                                     >
-                                                        {{ $roleLabel }}
+                                                        {{ $role->value }}
                                                     </option>
                                                 @endforeach
                                             </select>

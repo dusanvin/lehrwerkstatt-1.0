@@ -115,7 +115,7 @@
                                         class="hidden sm:table-cell px-6 py-3 border-b border-gray-200 bg-gray-700 text-left text-xs leading-4 font-medium text-gray-400 uppercase tracking-wider font-bold hidden sm:table-cell ">
                                         Fach/Fächer</th>
 
-                                    @if ($user->role == 'Stud')
+                                    @if ($user->role === \App\Enums\UserRole::Stud)
                                         <th
                                             class="hidden sm:table-cell px-6 py-3 border-b border-gray-200 bg-gray-700 text-left text-xs leading-4 font-medium text-gray-400 uppercase tracking-wider font-bold hidden sm:table-cell ">
                                             Schule</th>
@@ -177,7 +177,7 @@
 
                                 </td>
 
-                                @if (strcasecmp($user->role, 'Stud') == 0)
+                                @if ($user->role === \App\Enums\UserRole::Stud)
                                     <td class="px-6 py-4 whitespace-no-wrap align-top hidden sm:table-cell">
 
                                         <div class="leading-5 font-normal select-none p-1 w-12 rounded-sm w-full">
@@ -216,15 +216,15 @@
                                     {{-- zusagen/absagen --}}
 
                                     @if (
-                                        (strcasecmp($user->role, 'lehr') == 0 && !isset($user->unresolved_matching->pivot->is_accepted_lehr)) ||
-                                            (strcasecmp($user->role, 'stud') == 0 && !isset($user->unresolved_matching->pivot->is_accepted_stud)))
+                                        ($user->role === \App\Enums\UserRole::Lehr && !isset($user->unresolved_matching->pivot->is_accepted_lehr)) ||
+                                            ($user->role === \App\Enums\UserRole::Stud && !isset($user->unresolved_matching->pivot->is_accepted_stud)))
                                         <form action="{{ route('acceptMatching') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="role" value="{{ $user->role }}">
                                             <input type="hidden" name="lehrid"
-                                                value="{{ $user->role == 'Lehr' ? $user->id : $user->unresolved_matching->id }}">
+                                                value="{{ $user->role === \App\Enums\UserRole::Lehr ? $user->id : $user->unresolved_matching->id }}">
                                             <input type="hidden" name="studid"
-                                                value="{{ $user->role == 'Stud' ? $user->id : $user->unresolved_matching->id }}">
+                                                value="{{ $user->role === \App\Enums\UserRole::Stud ? $user->id : $user->unresolved_matching->id }}">
                                             <input type="submit" value="Bestätigen"
                                                 class="bg-green-600 hover:bg-green-700 text-white font-semibold text-sm hover:text-white py-2 px-4 border border-green-700 hover:border-transparent focus:outline-none focus:ring ring-green-300 focus:border-green-300 rounded flex items-center transition-colors duration-200 transform duration-150 hover:scale-105 transform cursor-pointer mt-4">
                                         </form>
@@ -258,9 +258,9 @@
                                                 @csrf
                                                 <input type="hidden" name="role" value="{{ $user->role }}">
                                                 <input type="hidden" name="lehrid"
-                                                    value="{{ $user->role == 'Lehr' ? $user->id : $user->unresolved_matching->id }}">
+                                                    value="{{ $user->role === \App\Enums\UserRole::Lehr ? $user->id : $user->unresolved_matching->id }}">
                                                 <input type="hidden" name="studid"
-                                                    value="{{ $user->role == 'Stud' ? $user->id : $user->unresolved_matching->id }}">
+                                                    value="{{ $user->role === \App\Enums\UserRole::Stud ? $user->id : $user->unresolved_matching->id }}">
                                                 <textarea name="text" rows="2" cols="110" class="text-sm"></textarea>
                                                 <button type="button" onclick="closeDialog()"
                                                     style="position:absolute; top:0; right:1%;">&times;</button>
@@ -278,23 +278,18 @@
                                         <button onclick="openDialog()"
                                             class="bg-yellow-600 hover:bg-yellow-700 text-white font-semibold text-sm hover:text-white py-2 px-4 border border-yellow-700 hover:border-transparent focus:outline-none focus:ring ring-yellow-300 focus:border-yellow-300 rounded flex items-center transition-colors duration-200 transform duration-150 hover:scale-105 transform cursor-pointer mt-2">Ablehnen</button>
                                     @else
-                                        @if (strcasecmp($user->role, 'lehr') == 0)
+                                        @if ($user->role === \App\Enums\UserRole::Lehr)
                                             {{ $user->unresolved_matching->pivot->is_accepted_lehr == 1 ? 'Sie haben den Tandemvorschlag bestätigt.' : 'Sie haben den Tandemvorschlag abgelehnt.' }}
-                                        @elseif (strcasecmp($user->role, 'stud') == 0)
+                                        @elseif ($user->role === \App\Enums\UserRole::Stud)
                                             {{ $user->unresolved_matching->pivot->is_accepted_stud == 1 ? 'Sie haben den Tandemvorschlag bestätigt.' : 'Sie haben den Tandemvorschlag abgelehnt.' }}
                                         @endif
                                     @endif
-
-
-
 
                                     {{-- zusagen/absagen --}}
 
                                 </td>
 
                             </tr>
-
-
 
 
                         </table>

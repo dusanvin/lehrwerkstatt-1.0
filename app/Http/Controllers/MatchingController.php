@@ -18,6 +18,7 @@ use Graphp\Algorithms\MaxFlow\EdmondsKarp;
 
 use Illuminate\Auth\Notifications\VerifyEmail;
 use App\Http\Controllers\FilterController;
+use App\Enums\UserRole;
 
 
 class MatchingController extends Controller
@@ -444,11 +445,11 @@ class MatchingController extends Controller
     {
         $lehr = User::find($request->input('lehrid'));
         $stud = User::find($request->input('studid'));
-        if ($request->input('role') == 'Lehr') {
+        if ($request->input('role') === UserRole::Lehr->value) {
             $lehr->matchable()->syncWithoutDetaching([$stud->id => ['is_accepted_lehr' => true]]);
         }
 
-        if ($request->input('role') == 'Stud') {
+        if ($request->input('role') === UserRole::Stud->value) {
             $stud->matchable()->syncWithoutDetaching([$lehr->id => ['is_accepted_stud' => true]]);
         }
 
@@ -487,11 +488,11 @@ class MatchingController extends Controller
         $stud->save();
 
         // einträge werden in updateMatchings() nicht gelöscht wegen is_notified == true
-        if ($request->input('role') == 'Lehr') {
+        if ($request->input('role') === UserRole::Lehr->value) {
             $lehr->matchable()->syncWithoutDetaching([$stud->id => ['is_accepted_lehr' => false]]);
         }
 
-        if ($request->input('role') == 'Stud') {
+        if ($request->input('role') === UserRole::Stud->value) {
             $stud->matchable()->syncWithoutDetaching([$lehr->id => ['is_accepted_stud' => false]]);
         }
 

@@ -41,7 +41,7 @@
 
                                     @else
 
-                                    <img src="https://daz-buddies.digillab.uni-augsburg.de/img/avatar.jpg" class="w-48 h-48 rounded-full object-cover border-4 border-white mx-auto">
+                                    <img src="{{ asset('img/avatar.jpg') }}" class="w-48 h-48 rounded-full object-cover border-4 border-white mx-auto">
 
                                     @endif
 
@@ -52,7 +52,7 @@
                                     <h2 class="text-gray-200 text-xl leading-8 my-1">{{ $user->vorname }} {{ $user->nachname }}</h2>
 
                                     <p class="text-gray-400 font-lg text-semibold text-xs">
-                                    <label class="badge badge-success">{{ $user->getRoleName() }}</label>
+                                    <label class="badge badge-success">{{ $user->role->label() }}</label>
 
                                 </div>
 
@@ -93,14 +93,12 @@
                                         <div class="text-gray-400 text-xs break-all">{{ $user->faecher_as_string }}</div>
                                     </li>
                                     @endif
-                                    @foreach($user->getRoleNames() as $v)
-                                    @if($v == 'Stud')
+                                    @if($user->role === \App\Enums\UserRole::Stud)
                                     <li class="py-3">
                                         <div class="text-xs leading-4 text-gray-200">Fachsemester</div>
                                         <div class="text-gray-400 text-xs">{{ $user->survey_data->fachsemester }}</div>
                                     </li>
                                     @endif
-                                    @endforeach
 
                                 </ul>
 
@@ -210,8 +208,7 @@
                             <div class="px-3 py-2">
 
                                 <!-- Schule -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -230,7 +227,7 @@
                                     </dd>
 
                                 </div>
-                                @elseif($v == 'Stud' && isset($user->survey_data->ehem_schulname))
+                                @elseif($user->role === \App\Enums\UserRole::Stud && isset($user->survey_data->ehem_schulname))
                                 <div class="py-3">
 
                                 <dt class="text-gray-200 text-sm">
@@ -248,13 +245,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- Schule -->
 
 
                                 <!-- religionslehre -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Stud' && isset($user->survey_data->religionslehre))
+                                @if($user->role === \App\Enums\UserRole::Stud && isset($user->survey_data->religionslehre))
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -268,13 +263,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- religionslehre -->
 
 
                                 <!-- landkreise -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Stud' && isset($user->survey_data->landkreise))
+                                @if($user->role === \App\Enums\UserRole::Stud && isset($user->survey_data->landkreise))
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -288,13 +281,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- landkreise -->
 
 
                                 <!-- verkehrsmittel -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Stud' && isset($user->survey_data->verkehrsmittel))
+                                @if($user->role === \App\Enums\UserRole::Stud && isset($user->survey_data->verkehrsmittel))
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -308,13 +299,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- verkehrsmittel -->
 
 
                                 <!-- feedback_an -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -327,7 +316,7 @@
                                     </dt>
 
                                 </div>
-                                @elseif($v == 'Stud')
+                                @elseif($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -341,13 +330,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- feedback_an -->
 
 
                                 <!-- feedback_von -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -360,7 +347,7 @@
                                     </dt>
 
                                 </div>
-                                @elseif($v == 'Stud')
+                                @elseif($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -374,13 +361,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- feedback_von -->
 
 
                                 <!-- eigenstaendigkeit -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -393,7 +378,7 @@
                                     </dt>
 
                                 </div>
-                                @elseif($v == 'Stud')
+                                @elseif($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -407,13 +392,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- eigenstaendigkeit -->
 
 
                                 <!-- improvisation -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr' || $v == 'Stud')
+                                @if($user->role === \App\Enums\UserRole::Lehr || $user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -427,13 +410,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- improvisation -->
 
 
                                 <!-- freiraum -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -446,7 +427,7 @@
                                     </dt>
 
                                 </div>
-                                @elseif($v == 'Stud')
+                                @elseif($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -460,13 +441,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- freiraum -->
 
                                 
                                 <!-- innovationsoffenheit -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -479,7 +458,7 @@
                                     </dt>
 
                                 </div>
-                                @elseif($v == 'Stud')
+                                @elseif($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -493,13 +472,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- innovationsoffenheit -->
 
 
                                 <!-- belastbarkeit -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -512,7 +489,7 @@
                                     </dt>
 
                                 </div>
-                                @elseif($v == 'Stud')
+                                @elseif($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -526,13 +503,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- belastbarkeit -->
 
 
                                 <!-- berufserfahrung -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Lehr')
+                                @if($user->role === \App\Enums\UserRole::Lehr)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -552,13 +527,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- berufserfahrung -->
 
 
                                 <!-- praktika -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Stud')
+                                @if($user->role === \App\Enums\UserRole::Stud)
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -572,13 +545,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- praktika -->
 
 
                                 <!-- freue_auf -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if( ($v == 'Lehr' || $v == 'Stud') && isset($user->survey_data->freue_auf))
+                                @if( ($user->role === \App\Enums\UserRole::Lehr || $user->role === \App\Enums\UserRole::Stud) && isset($user->survey_data->freue_auf))
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -592,13 +563,11 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- freue_auf -->
 
 
                                 <!-- anmerkungen -->
-                                @foreach($user->getRoleNames() as $v)
-                                @if($v == 'Stud' && isset($user->survey_data->anmerkungen))
+                                @if($user->role === \App\Enums\UserRole::Stud && isset($user->survey_data->anmerkungen))
                                 <div class="py-3">
 
                                     <dt class="text-gray-200 text-sm">
@@ -612,7 +581,6 @@
 
                                 </div>
                                 @endif
-                                @endforeach
                                 <!-- anmerkungen -->
 
                             </div>

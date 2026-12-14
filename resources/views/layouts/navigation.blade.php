@@ -90,12 +90,12 @@
                         </div>
 
                         <div class="pl-3">
-                            @role('Admin|Moderierende')
+                            @if(in_array(auth()->user()->role, [\App\Enums\UserRole::Admin, \App\Enums\UserRole::Mod], true))
                                 <p class="navigation-element text-sm font-semibold">Mitgliedsdaten</p>
-                            @endrole
-                            @role('Lehr|Stud')
+                            @endif
+                            @if(in_array(auth()->user()->role, [\App\Enums\UserRole::Lehr, \App\Enums\UserRole::Stud], true))
                                 <p class="navigation-element text-sm font-semibold">Bewerbungsformular</p>
-                            @endrole
+                            @endif
 
                         </div>
 
@@ -142,7 +142,7 @@
 
                 <!-- Vorschläge -->
 
-                @role('Lehr|Stud')
+                @if(in_array(auth()->user()->role, [\App\Enums\UserRole::Lehr, \App\Enums\UserRole::Stud], true))
                     <li class="ml-2 mr-2 my-1 rounded-l-lg rounded-r-lg">
                         @php
                             $route_name = 'profile.matchings';
@@ -180,7 +180,7 @@
                         </a>
 
                     </li>
-                @endrole
+                @endif
 
                 <!-- Vorschläge -->
 
@@ -222,7 +222,7 @@
 
             </ul>
 
-            @role('Admin|Moderierende')
+            @if(in_array(auth()->user()->role, [\App\Enums\UserRole::Admin, \App\Enums\UserRole::Mod], true))
                 <p
                     class="navigation-element mb-3 mt-10 pl-7 text-xs tracking-wider text-gray-300 antialiased uppercase font-medium">
                     Administration</p>
@@ -437,9 +437,9 @@
                     <!-- Abgelehnte Tandems -->
 
                 </ul>
-            @endrole
+            @endif
 
-            @role('Admin|Moderierende')
+            @if(in_array(auth()->user()->role, [\App\Enums\UserRole::Admin, \App\Enums\UserRole::Mod], true))
                 <p
                     class="navigation-element mb-3 mt-10 pl-7 text-xs tracking-wider text-gray-300 antialiased uppercase font-medium">
                     Angebote</p>
@@ -518,7 +518,7 @@
 
                 </ul>
 
-            @endrole
+            @endif
 
         </div>
 

@@ -5,47 +5,16 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
 use DB;
 use Hash;
 use Illuminate\Support\Arr;
-
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\Rule;
+use App\Enums\UserRole;
 
 
 class ProfileController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
 
     /**
      * Display the specified resource.
@@ -86,30 +55,17 @@ class ProfileController extends Controller
         }
 
         $user = auth()->user();
-
-        $allowedRoles = ['Admin', 'Lehr', 'Moderierende', 'Stud'];
-        $role = null;
-
-        foreach ($allowedRoles as $candidate) {
-            if ($user->hasRole($candidate)) {
-                $role = $candidate;
-                break;
-            }
-        }
-
-        if (!$role) {
-            abort(403, 'Keine gültige Rolle für den Fragebogen hinterlegt.');
-        }
+        $role = $user->role;
 
         $attention = '';
 
-        if ($role === 'Lehr' || $role === 'Stud') {
+        if ($role === UserRole::Lehr || $role === UserRole::Stud) {
             if ($user->survey_data->bestaetigung ?? false) {
                 $attention = 'Die Bewerbung für den aktuellen Jahrgang '.config('site_vars.jahrgang').' liegt uns vor. Sie können Angaben korrigieren, während Sie das Formular durchgehen. Bitte beachten Sie, dass Pflichtfelder weiterhin ausgefüllt sein und Änderungen anschließend bestätigt werden müssen, bevor diese wirksam werden können.';
             } else {
                 $attention = 'Zum aktuellen Jahrgang '.config('site_vars.jahrgang').' liegt uns keine vollständige Bewerbung vor. Bitte füllen Sie das Bewerbungsformular vollständig aus und klicken Sie am Ende auf "Abschließen", um am Bewerbungsverfahren '.config('site_vars.jahrgang').' teilzunehmen. <br> <br> Falls Sie das Formular bereits ausgefüllt haben, ist ein Großteil Ihrer Daten noch gespeichert. Bitte ergänzen Sie die fehlenden Daten und Haken und klicken Sie auf "Abschließen", um das Formular erneut einzureichen.';
             }
-        } elseif ($role === 'Moderierende') {
+        } elseif ($role === UserRole::Mod) {
             if (!isset($user->survey_data)) {
                 $attention = 'Bitte vervollständigen Sie die Daten.';
             } elseif (!isset($user->survey_data->schulart)) {
@@ -117,7 +73,7 @@ class ProfileController extends Controller
             } else {
                 $attention = 'Hier können Sie Ihre Daten korrigieren.';
             }
-        } elseif ($role === 'Admin') {
+        } elseif ($role === UserRole::Admin) {
             $attention = $user->survey_data ? 'Hier können Sie Ihre Daten korrigieren.' : 'Bitte vervollständigen Sie die Daten.';
         }
 
@@ -133,54 +89,51 @@ class ProfileController extends Controller
         return view('profile.account', ['user' => auth()->user()]);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
-        $id = auth()->id();
-        $user = User::find($id);
+        $user = $request->user();
 
         $this->validate($request, [
-            'email' => 'email:rfc,dns|unique:users,email,' . $id,
-            'password' => 'same:confirm-password',
+            'email' => [
+                'required',
+                'email:rfc,dns',
+                'max:254',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
+            'password' => [
+                'nullable', 
+                'confirmed', 
+                Password::min(10)
+                    ->numbers()
+                    ->symbols()
+                    ->mixedCase()
+                    ->letters(),
+            ],
+            'opt_out' => ['nullable', 'boolean'],
         ]);
 
-        $input = $request->all();
-
-        if ($input['email'] != $user->email) {
-            if ($user->role == 'Lehr') {
-                $request->validate(['email' => 'required|max:255']);
-            }
-            if ($user->role == 'Stud') {
+        if ($request->input('email') != $user->email) {
+            if ($user->role === UserRole::Stud) {
                 $this->validate($request, [
-                    'email' => ['required', 'regex:/^.+@(student.uni-augsburg|uni-a)\.de$/', 'max:255']
+                    'email' => ['regex:/^.+@(student.uni-augsburg|uni-a)\.de$/', 'max:254']
                 ]);
             }
             $user->email_verified_at = null;
-            $user->email = $input['email'];
+            $user->email = $request->input('email');
             $user->save();
             $user->sendEmailVerificationNotification();
         }
 
-        if (isset($input['password'])) {
-            $this->validate($request, [
-                'password' => [
-                    Password::min(10)
-                        ->numbers()
-                        ->symbols()
-                        ->mixedCase()
-                        ->letters(),
-                ]
-            ]);
-            $input['password'] = Hash::make($input['password']);
-        } else {
-            $input = Arr::except($input, array('password'));
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->input('password'));
         }
 
-        // if checkbox is checked in account.blade.php: $input['is_evaluable'] == 0
-        $user->update($input);
-        // if user was in a match dependencies have to be resolved
-        if (isset($input['is_evaluable'])) {  // only true if checked
+        if ($request->boolean('opt_out')) {
+            $user->is_evaluable = 0;
             $user->excludeFromMatching();
         }
+
+        $user->save();
 
         session()->flash('success', 'true');
         return redirect()->route('profile.account');
@@ -202,14 +155,4 @@ class ProfileController extends Controller
         return view('profile.matchings', compact('user'));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
 }

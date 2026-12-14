@@ -7,7 +7,6 @@ use App\Http\Controllers\FilterController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\MatchingController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\RoleController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
@@ -50,7 +49,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     // Alle Nutzer
-    Route::group(['middleware' => ['role:Admin|Moderierende|Lehr|Stud']], function () {
+    Route::group(['middleware' => ['role:Admin|Mod|Lehr|Stud']], function () {
 
         Route::post('/bewerbungsformular', [UserController::class, 'save']);
 
@@ -60,7 +59,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Adminbereich
-    Route::group(['middleware' => ['role:Admin|Moderierende']], function () {
+    Route::group(['middleware' => ['role:Admin|Mod']], function () {
 
         // Lehrkräfte
         Route::get('/angebote/lehr/{schulart?}', [FilterController::class, 'lehr'])
@@ -75,11 +74,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/angebote/stud/{schulart?}', [FilterController::class, 'filteredStud'])
             ->name('users.stud.filter');
-
-        Route::get('/mode', function() {
-            return dd(config('app.debug'));
-        });
-
         
         // Wunschtandems
         Route::get('/matchings/preferences/{schulart?}', [MatchingController::class, 'preferences'])->name('matchings.preferences');
@@ -106,7 +100,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     /*--------------------------------------------------------------------------*/
     /* Profilbereich */
-    Route::group(['middleware' => ['role:Admin|Moderierende|Lehr|Stud']], function () {
+    Route::group(['middleware' => ['role:Admin|Mod|Lehr|Stud']], function () {
 
         // Route::get('/profile/details/{id}', [ProfileController::class, 'show'])
         //     ->name('profile.details');
@@ -149,8 +143,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     /*--------------------------------------------------------------------------*/
-    /* Zugriffsrechte Moderierende + Admin*/
-    Route::group(['middleware' => ['role:Admin|Moderierende']], function () {
+    /* Zugriffsrechte Mod + Admin*/
+    Route::group(['middleware' => ['role:Admin|Mod']], function () {
 
         /* Statistiken */
         Route::get('/stats', [StatsController::class, 'index'])
@@ -161,12 +155,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     });
 
-    /* Zugriffsrechte Admin */
-    Route::group(['middleware' => ['role:Admin']], function () {
-
-        /* Rollen */
-        Route::resource('roles', RoleController::class);
-    });
 
     /*--------------------------------------------------------------------------*/
 

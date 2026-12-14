@@ -6,6 +6,8 @@ use Illuminate\Console\Command;
 
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use App\Enums\UserRole;
+
 
 class resetLehrwerkstatt extends Command
 {
@@ -62,11 +64,11 @@ class resetLehrwerkstatt extends Command
         
         // Daten der letztjährigen Student*innen löschen, 
         // auch möglich: nur bereits gematchte
-        DB::table('users')->where('role', 'stud')->delete();
+        DB::table('users')->where('role', UserRole::Stud->value)->delete();
 
         // Neu auszufüllende Felder zurücksetzen
-        DB::table('users')->where('role', 'lehr')->update(['is_evaluable' => 0]);
-        DB::table('users')->where('role', 'lehr')->update(['is_available' => 1]);
+        DB::table('users')->where('role', UserRole::Lehr->value)->update(['is_evaluable' => 0]);
+        DB::table('users')->where('role', UserRole::Lehr->value)->update(['is_available' => 1]);
         
         DB::table('users')->update([
             'survey_data' => DB::raw("JSON_SET(survey_data, 
@@ -83,7 +85,7 @@ class resetLehrwerkstatt extends Command
         DB::table('messenger_participants')->truncate();
         DB::table('messenger_threads')->truncate();
 
-        // // Löscht Bilder von gelöschten Accounts
+        // Bilder von gelöschten Accounts entfernen
         $filenames1 = DB::table('image_files')
             ->join('users', 'image_files.user_id', '=', 'users.id')
             ->pluck('image_files.filename')

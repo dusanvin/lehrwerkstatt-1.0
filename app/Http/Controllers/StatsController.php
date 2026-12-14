@@ -7,11 +7,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\FilterController;
 use App\Models\User;
 use App\Models\LehrStud;
-use Spatie\Permission\Models\Role;
 use DB;
 use Hash;
 use Illuminate\Support\Arr;
 use Carbon\Carbon;
+use App\Enums\UserRole;
+
 
 class StatsController extends Controller
 {
@@ -142,17 +143,17 @@ class StatsController extends Controller
         // get count of users with verified email
         $user_count = DB::table('users')->whereNotNull('email_verified_at')->count();
 
-        $admin_count = User::where('role', 'Admin')->whereNotNull('email_verified_at')->count();
-        $mod_count = User::where('role', 'Moderierende')->whereNotNull('email_verified_at')->count();
-        $lehr_count = User::where('role', 'Lehr')->whereNotNull('email_verified_at')->count();
-        $stud_count = User::where('role', 'Stud')->whereNotNull('email_verified_at')->count();
+        $admin_count = User::where('role', UserRole::Admin->value)->whereNotNull('email_verified_at')->count();
+        $mod_count = User::where('role', UserRole::Mod->value)->whereNotNull('email_verified_at')->count();
+        $lehr_count = User::where('role', UserRole::Lehr->value)->whereNotNull('email_verified_at')->count();
+        $stud_count = User::where('role', UserRole::Stud->value)->whereNotNull('email_verified_at')->count();
 
 
-        $lehr_incomplete_form = User::role('Lehr')->whereNotNull('email_verified_at')->where('is_evaluable', false)->count();
-        $lehr_complete_form = User::role('Lehr')->where('is_evaluable', true)->count();
+        $lehr_incomplete_form = User::where('role', UserRole::Lehr->value)->whereNotNull('email_verified_at')->where('is_evaluable', false)->count();
+        $lehr_complete_form = User::where('role', UserRole::Lehr->value)->where('is_evaluable', true)->count();
 
-        $stud_incomplete_form = User::role('Stud')->whereNotNull('email_verified_at')->where('is_evaluable', false)->count();
-        $stud_complete_form = User::role('Stud')->where('is_evaluable', true)->count();
+        $stud_incomplete_form = User::where('role', UserRole::Stud->value)->whereNotNull('email_verified_at')->where('is_evaluable', false)->count();
+        $stud_complete_form = User::where('role', UserRole::Stud->value)->where('is_evaluable', true)->count();
 
 
         $lehr_grundschule = 0;
@@ -201,7 +202,7 @@ class StatsController extends Controller
             "Unterallgäu" => 0
         ];
         foreach($users as $user) {
-            if($user->role == 'Lehr') {
+            if($user->role === UserRole::Lehr) {
                 switch($user->survey_data->landkreis) {
                     case "Augsburg Stadt":
                         $lehr_landkreise["Augsburg Stadt"]++;
@@ -255,7 +256,7 @@ class StatsController extends Controller
                 } elseif($user->survey_data->schulart == 'Gymnasium') {
                     $lehr_gymnasium++;
                 }
-            } elseif($user->role == 'Stud') {
+            } elseif($user->role === UserRole::Stud) {
                 foreach($user->survey_data->landkreise as $landkreis) {
                     switch($landkreis) {
                         case "Augsburg Stadt":
@@ -317,18 +318,18 @@ class StatsController extends Controller
 
         $recent_month_names = [];
         $lehr_registrations_recent_months = [];
-        $stud_registrationss_recent_months = [];
+        $stud_registrations_recent_months = [];
         Carbon::now()->locale('de_DE');
         for($i=12; $i>0; $i--) {
             $recent_month_names[$i] = Carbon::now()->subMonthsNoOverflow($i)->shortMonthName;
-            $lehr_registrations_recent_months[$i] = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->subMonthsNoOverflow($i)->month)->where('role', 'Lehr')->count();
-            $stud_registrations_recent_months[$i] = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->subMonthsNoOverflow($i)->month)->where('role', 'Stud')->count();
+            $lehr_registrations_recent_months[$i] = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->subMonthsNoOverflow($i)->month)->where('role', UserRole::Lehr->value)->count();
+            $stud_registrations_recent_months[$i] = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->subMonthsNoOverflow($i)->month)->where('role', UserRole::Stud->value)->count();
         }
 
 
         $current_month_name = Carbon::now()->monthName;
-        $lehr_registrations_current_month = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->month)->where('role', 'Lehr')->count();
-        $stud_registrations_current_month = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->month)->where('role', 'Stud')->count();
+        $lehr_registrations_current_month = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->month)->where('role', UserRole::Lehr->value)->count();
+        $stud_registrations_current_month = DB::table('users')->whereMonth('email_verified_at', Carbon::now()->month)->where('role', UserRole::Stud->value)->count();
 
 
         return view('stats',

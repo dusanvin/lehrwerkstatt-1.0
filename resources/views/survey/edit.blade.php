@@ -69,7 +69,7 @@
                     @endisset
                 </script>
 
-                @includeIf('survey.partials.' . strtolower($role))
+                @includeIf('survey.partials.' . lcfirst($user->role->value))
 
             </div>
         </div>

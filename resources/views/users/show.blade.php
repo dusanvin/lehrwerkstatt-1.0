@@ -56,7 +56,7 @@
                             </dt>
                             <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 flex items-center border-b-2 border-gray-200 py-2">
                                 <div class="form-group">
-                                    <label class="badge badge-success">{{ $user->getRoleName() }}</label>
+                                    <label class="badge badge-success">{{ $user->role->value }}</label>
                                 </div>
                             </dd>
                         </div>

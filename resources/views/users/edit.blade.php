@@ -12,11 +12,11 @@
         border-bottom-color: black !important;
     }
 
-    @unlessrole('Admin')
+    @if (Auth::user()?->role !== \App\Enums\UserRole::Admin)
     option[value="Admin"] {
         display: none;
     }
-    @endunlessrole
+    @endif
 </style>
 @endpush
 
@@ -166,7 +166,7 @@
                                             </svg>
                                             <input
                                                 type="password"
-                                                name="confirm-password"
+                                                name="password_confirmation"
                                                 placeholder="Passwort bestätigen"
                                                 class="w-full px-2 py-2 ml-2 text-gray-900 placeholder-gray-400 bg-transparent border-b-2 border-gray-200 focus:outline-none focus:text-gray-900 transition ease-in-out duration-300"
                                             >
@@ -183,23 +183,16 @@
                                                 <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
                                             </svg>
 
-                                            @php
-                                                $selectedRoles = collect(old('roles', $userRole ?? []))
-                                                    ->map(fn ($r) => (string) $r)
-                                                    ->all();
-                                            @endphp
-
                                             <select
-                                                name="roles[]"
-                                                multiple
+                                                name="role"
                                                 class="w-full px-2 py-2 ml-2 text-gray-900 bg-white border-b-2 border-gray-200 focus:outline-none focus:text-gray-900 transition ease-in-out duration-300"
                                             >
-                                                @foreach($roles as $roleKey => $roleLabel)
+                                                @foreach (\App\Enums\UserRole::cases() as $role)
                                                     <option
-                                                        value="{{ $roleKey }}"
-                                                        @selected(in_array((string) $roleKey, $selectedRoles, true))
+                                                        value="{{ $role->value }}"
+                                                        @selected(old('role', $user->role?->value) === $role->value)
                                                     >
-                                                        {{ $roleLabel }}
+                                                        {{ $role->label() }}
                                                     </option>
                                                 @endforeach
                                             </select>

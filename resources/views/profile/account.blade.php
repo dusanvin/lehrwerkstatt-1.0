@@ -36,23 +36,6 @@
     </style>
 
 
-    @php
-        
-        /* PHP-Interpreter for short_tags */
-        ini_set('short_open_tag', 1);
-        
-        $valMot = Config::get('site_vars.meinBereichMotivationDetailsPlaceholder');
-        $valStud = Config::get('site_vars.meinBereichStudiengangPlaceholder');
-        $valFachsemest = Config::get('site_vars.meinBereichFachsemesterPlaceholder');
-        $valFrei = Config::get('site_vars.meinBereichFreizeitPlaceholder');
-        $valErfahrung = Config::get('site_vars.meinBereichErfahrungPlaceholder');
-        $valTreffen = Config::get('site_vars.meinBereichTreffenPlaceholder');
-        $valGruesse = Config::get('site_vars.meinBereichGruessePlaceholder');
-
-
-        
-    @endphp
-
     <body style="background-color: white;">
 
         <div class="flex flex-row h-full mx-0 sm:mx-5 mt-1 sm:mt-10 mb-1 sm:mb-10">
@@ -219,16 +202,16 @@
                                                     <span
                                                         class="text-xs sm:text-sm font-semibold text-left px-4 break-words">
 
-                                                        @if (Auth::user()->vorname)
-                                                            {{ Auth::user()->vorname }} {{ Auth::user()->nachname }}
-                                                        @else
-                                                            Konto
-                                                        @endif
+                                                        @php
+                                                            $displayName = trim(($user->vorname ?? '') . ' ' . ($user->nachname ?? ''));
+                                                        @endphp
+
+                                                        {{ $displayName !== '' ? $displayName : 'Konto' }}
 
                                                         <div>
 
                                                             <span
-                                                                class="font-normal text-gray-500">{{ Auth::user()->getRoleName() }}</span>
+                                                                class="font-normal text-gray-500">{{ $user->role->label() }}</span>
 
                                                             <div class="flex mt-4 flex-wrap ">
 
@@ -256,10 +239,6 @@
                                                                         <span
                                                                             class="pl-3 font-semibold hidden md:block">Hochladen</span>
 
-                                                                        @php
-                                                                            cache()->flush();
-                                                                        @endphp
-
                                                                     </button>
 
                                                                 </form>
@@ -284,10 +263,6 @@
 
                                                                         <span
                                                                             class="pl-3 font-semibold hidden md:block">Löschen</span>
-
-                                                                        @php
-                                                                            cache()->flush();
-                                                                        @endphp
 
                                                                     </button>
 
@@ -321,16 +296,16 @@
                                                     <span
                                                         class="text-xs sm:text-sm font-semibold text-left px-4 break-words">
 
-                                                        @if (Auth::user()->vorname)
-                                                            {{ Auth::user()->vorname }} {{ Auth::user()->nachname }}
-                                                        @else
-                                                            Konto
-                                                        @endif
+                                                        @php
+                                                            $displayName = trim(($user->vorname ?? '') . ' ' . ($user->nachname ?? ''));
+                                                        @endphp
+
+                                                        {{ $displayName !== '' ? $displayName : 'Konto' }}
 
                                                         <div>
 
                                                             <span
-                                                                class="font-normal text-gray-500">{{ Auth::user()->getRoleName() }}</span>
+                                                                class="font-normal text-gray-500">{{ $user->role->label() }}</span>
 
                                                             <div class="flex mt-4">
 
@@ -355,10 +330,6 @@
                                                                         </svg>
 
                                                                         <span class="pl-3 font-semibold">Hochladen</span>
-
-                                                                        @php
-                                                                            cache()->flush();
-                                                                        @endphp
 
                                                                     </button>
 
@@ -487,7 +458,7 @@
                                         </svg>
 
                                         <input type="password"
-                                            name="confirm-password"
+                                            name="password_confirmation"
                                             placeholder="Passwort bestätigen"
                                             class="bg-gray-700 w-full px-2 py-2 ml-2 focus:outline-none focus:text-gray-400">
 
@@ -495,7 +466,7 @@
 
                                 </div>
 
-                                @if ($user->role == 'Lehr' || $user->role == 'Stud')
+                                @if ($user->role === \App\Enums\UserRole::Lehr || $user->role === \App\Enums\UserRole::Stud)
                                 <div class="mb-4">
 
                                     <dt class="text-sm font-semibold text-gray-200 pb-2 sm:text-left text-center">
@@ -517,7 +488,13 @@
                                         </svg> --}}
                                         @if ($user->is_evaluable)
                                         <label class="bg-gray-700 px-2 py-2 ml-2 focus:text-gray-400">
-                                            <input type="checkbox" name="is_evaluable" value="0" @checked(old('is_evaluable', false) == 0 && false)> Ich möchte derzeit für zukünftige Vorschläge nicht mehr im Auswahlverfahren berücksichtigt werden. Bisherige Vorschläge sind nicht betroffen.
+                                            <input 
+                                            type="checkbox"
+                                            name="opt_out"
+                                            value="1"
+                                            @checked(old('opt_out'))
+                                            >
+                                            Ich möchte derzeit für zukünftige Vorschläge nicht mehr im Auswahlverfahren berücksichtigt werden. Bisherige Vorschläge sind nicht betroffen.
                                         </label>
                                         @else
                                             <div class="text-red-400"> Sie werden derzeit im Auswahlverfahren nicht mehr berücksichtigt. Um wieder teilzunehmen, bestätigen Sie bitte erneut Ihr Bewerbungsformular.</div>

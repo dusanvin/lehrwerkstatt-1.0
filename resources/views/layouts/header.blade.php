@@ -113,13 +113,13 @@
 
 	                    		@else
 
-									Konto <!--{{ Auth::user()->vorname }} {{ Auth::user()->nachname }} -->
+									Konto
 	                    		
 	                    		@endif
 
 	                    		<div>
 
-									<span class="font-normal text-gray-500">{{ Auth::user()->getRoleName() }}</span>
+									<span class="font-normal text-gray-500">{{ Auth::user()->role->label() }}</span>
 
 	                    		</div>
 

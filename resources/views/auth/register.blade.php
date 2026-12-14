@@ -2,16 +2,16 @@
 
     <style>
 
-        #lehr, #stud {
+        #Lehr, #Stud {
             background-color: rgb(31, 41, 55);
         }
-        #lehr:active, #stud:active {
+        #Lehr:active, #Stud:active {
             background-color: rgb(107, 114, 128) !important;
         }
-        #lehr:focus, #stud:focus {
+        #Lehr:focus, #Stud:focus {
             background-color: rgb(107, 114, 128) !important;
         }
-        #lehr:hover, #stud:hover {
+        #Lehr:hover, #Stud:hover {
             background-color: rgb(107, 114, 128) !important;
         }
         #privacy_statement:checked, #user_agreement:checked {
@@ -26,20 +26,20 @@
 
     <script>
 
-        var selected = null;
-
-        role_button_ids = [
-            "Lehr",
-            "Stud"
-        ];
+        const roleIds = @json([\App\Enums\UserRole::Lehr->value, \App\Enums\UserRole::Stud->value]);
 
         function setRole(id) {
-            selected = id;
-            console.log(selected);
-            role_button_ids.forEach(role_button_id => document.getElementById(role_button_id).style.backgroundColor = null);
+            roleIds.forEach(roleId => document.getElementById(roleId).style.backgroundColor = null);
             document.getElementById(id).style.backgroundColor = 'rgb(107, 114, 128)';
             document.getElementById('role').value = id;
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const previousRole = @json(old('role'));
+            if (previousRole) {
+                setRole(previousRole);
+            }
+        });
 
     </script>
 
@@ -120,7 +120,7 @@
 
                 <x-label for="role" :value="__('Rolle*')" />
 
-                <input id="role" type="hidden" name="role"></input>
+                <input id="role" type="hidden" name="role" value="{{ old('role') }}">
 
                 <x-button id="Lehr" type="button" class="mt-2" onclick=setRole(this.id)>Lehrkraft</x-button>
 

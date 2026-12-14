@@ -8,13 +8,9 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
-
 use Illuminate\Validation\Rules\Password;
-
-use Illuminate\Support\Facades\DB;
-
 use Illuminate\Validation\Rule;
+use App\Enums\UserRole;
 
 
 class RegisteredUserController extends Controller
@@ -42,12 +38,12 @@ class RegisteredUserController extends Controller
         $role = $request->input('role');
 
         $emailRules = ['required', 'string', 'email:rfc,dns', 'max:255'];
-        if ($role === 'Stud') {
-            $emailRules[] = 'regex:/^.+@(student.uni-augsburg|uni-a)\.de$/';
+        if ($role === UserRole::Stud->value) {
+            $emailRules[] = 'regex:/^.+@(student\.uni-augsburg|uni-a)\.de$/';
         }
 
         $validated = $request->validate([
-            'role' => ['required', 'string', Rule::in(['Lehr', 'Stud'])],
+            'role' => ['required', 'string', Rule::in([UserRole::Lehr->value, UserRole::Stud->value])],
             'email' => $emailRules,
             'password' => [
                 'required',
@@ -73,8 +69,6 @@ class RegisteredUserController extends Controller
             // 'nutzungsbedingungen' => true,
             'datenschutz' => true,
         ]);
-
-        $user->assignRole($validated['role']);
 
         event(new Registered($user));
 

@@ -6,18 +6,17 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Auth\Events\Registered;
 use Cmgmyr\Messenger\Traits\Messagable;
 use App\Models\LehrStud;
-
 use App\Notifications\CustomVerifyEmail;
 use Cmgmyr\Messenger\Models\Thread;
+use App\Enums\UserRole;
 
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use Messagable, HasFactory, Notifiable, HasRoles;
+    use Messagable, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -53,9 +52,13 @@ class User extends Authenticatable implements MustVerifyEmail
      *
      * @var array
      */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'role' => UserRole::class,
+        ];
+    }
 
 
     // $user->survey_data as json object
@@ -101,28 +104,13 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(ImageFile::class);
     }
 
-    // remap to ui strings
-    public function getRoleName()
-    {
-        // $this->getRoleNames() from spatie permissions
-        switch ($this->getRoleNames()->first()) {
-            case 'Admin':
-                return 'Administration';
-            case 'Moderierende':
-                return 'Moderation';
-            case 'Stud':
-                return 'Studium';
-            case 'Lehr':
-                return 'Schuldienst';
-        }
-    }
 
     // returns all possible matchable user instances along with attributes from lehr_stud
     // $user->matchable: returns the loaded user instances along with the pivot attributes, $user->matchable(): allows further query methods
     public function matchable()
     {
         [$current_id, $related_id] = ['stud_id', 'lehr_id'];
-        if ($this->role == 'Lehr') {
+        if ($this->role === UserRole::Lehr) {
             [$current_id, $related_id] = [$related_id, $current_id];
         }
         // the order of arguments is important: pivot_table, current_id, related_id
@@ -180,10 +168,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
     public function hasMatchingAccepted($id) {
-        if($this->role == 'Lehr') {
+        if($this->role === UserRole::Lehr) {
             return $this->matchable()->where('stud_id', $id)->where('is_accepted_lehr', true)->exists();
         }
-        if($this->role == 'Stud') {
+        if($this->role === UserRole::Stud) {
             return $this->matchable()->where('lehr_id', $id)->where('is_accepted_stud', true)->exists();
         }
         else return null;
@@ -191,10 +179,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
 
     public function hasMatchingDeclined($id) {
-        if($this->role == 'Lehr') {
+        if($this->role === UserRole::Lehr) {
             return $this->matchable()->where('stud_id', $id)->where('is_accepted_lehr', false)->exists();
         }
-        if($this->role == 'Stud') {
+        if($this->role === UserRole::Stud) {
             return $this->matchable()->where('lehr_id', $id)->where('is_accepted_stud', false)->exists();
         }
         else return null;

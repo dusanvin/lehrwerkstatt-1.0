@@ -11,6 +11,9 @@ use Cmgmyr\Messenger\Traits\Messagable;
 use App\Models\LehrStud;
 use App\Notifications\CustomVerifyEmail;
 use Cmgmyr\Messenger\Models\Thread;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 use App\Enums\UserRole;
 
 
@@ -31,10 +34,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'role',
         'survey_data',
         'is_evaluable',
-        'assigned',
+        'is_available',
         'last_login_at',
-        'nutzungsbedingungen',
-        'datenschutz'
     ];
 
     /**
@@ -58,6 +59,29 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'role' => UserRole::class,
         ];
+    }
+
+    public function image(): HasOne
+    {
+        return $this->hasOne(ImageFile::class);
+    }
+
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::make(
+            get: function (): ?string {
+                $image = $this->image;
+
+                if (! $image || ! Storage::exists($image->filename)) {
+                    return asset('img/avatar.jpg');
+                }
+
+                return route('images.show', [
+                    'user_id' => $this->id,
+                    'v' => $image->filename,
+                ]);
+            },
+        );
     }
 
 
@@ -96,12 +120,6 @@ class User extends Authenticatable implements MustVerifyEmail
     public function SendEmailVerificationNotification()
     {
         $this->notify(new CustomVerifyEmail);
-    }
-
-    // $user->image, returns row of image table
-    public function image()
-    {
-        return $this->hasOne(ImageFile::class);
     }
 
 
@@ -144,7 +162,7 @@ class User extends Authenticatable implements MustVerifyEmail
         ->first();
     }
 
-    // wenn nutzer nicht mehr teilnehmen möchte
+    // User Opt-out
     public function excludeFromMatching() {
         // einträge in denen user enthalten ist, können gelöscht werden
         LehrStud::where('lehr_id', $this->id)->orWhere('stud_id', $this->id)->delete();
@@ -159,7 +177,7 @@ class User extends Authenticatable implements MustVerifyEmail
         $this->save();
     }
 
-    // access with $user->unread_messages, Nav: Anzahl ungelesener Nachrichten
+    // $user->unread_messages, Nav: Anzahl ungelesener Nachrichten
     public function getUnreadMessagesAttribute() {
         $threads = Thread::forUser($this->id)->get();
         $count = $threads->sum(fn($thread) => $thread->userUnreadMessagesCount($this->id));

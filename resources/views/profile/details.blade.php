@@ -35,15 +35,7 @@
 
                                 <div class="">
 
-                                    @if(isset($user->image->filename))
-
-                                    <img src="{{ url('images/show/'.$user->id) }}" class="w-48 h-48 rounded-full object-cover border-4 border-white mx-auto">
-
-                                    @else
-
-                                    <img src="{{ asset('img/avatar.jpg') }}" class="w-48 h-48 rounded-full object-cover border-4 border-white mx-auto">
-
-                                    @endif
+                                    <img src="{{ $user->avatar_url }}" class="w-48 h-48 rounded-full object-cover border-4 border-white mx-auto">
 
                                 </div>
 

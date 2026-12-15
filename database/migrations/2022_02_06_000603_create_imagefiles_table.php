@@ -15,12 +15,10 @@ class CreateImageFilesTable extends Migration
     {
         Schema::create('image_files', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
-            $table->string('filename');
-            //$table->string('type'); // mimes:jpg, jpeg, png, bmp
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('filename');
+            $table->timestamps();
         });
-        //DB::statement("ALTER TABLE images ADD data MEDIUMBLOB");
     }
 
     /**

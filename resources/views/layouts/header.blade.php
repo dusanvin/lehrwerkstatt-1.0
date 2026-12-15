@@ -1,5 +1,10 @@
-<link rel="icon" href="{{ url('img/favicon.png') }}">
-<link rel="stylesheet" type="text/css" href="/css/styledigi.css">
+@php
+    $user = auth()->user();
+    $displayName = trim(($user?->vorname ?? '') . ' ' . ($user?->nachname ?? '')) ?: 'Konto';
+@endphp
+
+<link rel="icon" href="{{ asset('img/favicon.png') }}">
+<link rel="stylesheet" href="{{ asset('css/styledigi.css') }}">
 
 
 <!-- Nav -->
@@ -50,7 +55,7 @@
 
 			<!-- Logo -->
 
-			<a href="\">
+			<a href="/">
 
 				<div class="flex items-center">
 
@@ -78,48 +83,24 @@
 
 		@auth
 
-		@php
-			$id = auth()->user()->id;
-		@endphp
-
-
 			<li class="mx-2">
 
                     <div class="px-3">
 
-                    	<a href="{{ route('profile.details', ['id' => Auth::user()->id]) }}" class="text-gray-700 hover:text-gray-900 flex items-center transform duration-150 hover:scale-105 transition-colors">
+                    	<a href="{{ route('profile.details', ['id' => $user->id]) }}" class="text-gray-700 hover:text-gray-900 flex items-center transform duration-150 hover:scale-105 transition-colors">
 
-                    		@if(isset(Auth::user()->image->filename)) 
-
-                    			<div class="hidden relative sm:block">
-							    	<img src="{{ url('images/show/'.$id) }}" class="w-12 h-12 rounded-full object-cover border-gray-200 ring-2 ring-gray-300 p-1">
-							    	<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-1 border-white dark:border-gray-800 rounded-full"></span>
-								</div>
-
-                    		@else
-
-								<div class="hidden relative sm:block">
-							    	<img src="https://lehrwerkstatt.digillab.uni-augsburg.de/img/avatar.jpg" class="w-12 h-12 rounded-full object-cover border-gray-200 ring-gray-300 p-1">
-							    	<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-1 border-white dark:border-gray-800 rounded-full"></span>
-								</div>                    		
-
-                    		@endif
+							<div class="hidden relative sm:block">
+								<img src="{{ $user->avatar_url }}" class="w-12 h-12 rounded-full object-cover border-gray-200 ring-2 ring-gray-300 p-1">
+								<span class="bottom-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-1 border-white dark:border-gray-800 rounded-full"></span>
+							</div>
 
                     		<span class="text-xs sm:text-sm font-semibold text-left px-4 break-words">
-
-	                    		@if (Auth::user()->vorname)
-
-	                    			{{ Auth::user()->vorname}} {{ Auth::user()->nachname }}
-
-	                    		@else
-
-									Konto
 	                    		
-	                    		@endif
+	                    		{{ $displayName }}
 
 	                    		<div>
 
-									<span class="font-normal text-gray-500">{{ Auth::user()->role->label() }}</span>
+									<span class="font-normal text-gray-500">{{ $user->role->label() }}</span>
 
 	                    		</div>
 

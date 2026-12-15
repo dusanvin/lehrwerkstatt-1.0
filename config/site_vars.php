@@ -12,8 +12,7 @@ return [
     'datenschutzhinweise' => 'https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzhinweise/',
     'datenschutz_einwilligung' => 'https://www.uni-augsburg.de/de/forschung/einrichtungen/institute/zlbib/lehrwerkstatt/datenschutzrechtliche-einwilligungserklarung/',
     'teilnahmebedingungen' => '/Verbindliche_TN-Bedingungen_UniA_2025.pdf',
-
-
+    'backgroundImageAuth' => '/img/lehr_login.jpg',
 
     /* welcome.blade.php*/
     'welcomeString1' => 'Finden Sie Ihre*n',
@@ -24,9 +23,6 @@ return [
     'adminEmail' => 'admin@sitename.com',
 
     /* navigation.blade.php */
-    'meinBereich' => 'Visitenkarte',
-    'meinBereichInfo' => 'Für Mitglieder öffentliche Informationen',
-
     'nachrichten' => 'Nachrichten',
     'nachrichtenInfo' => 'Gespräche und Kontakte',
 
@@ -48,31 +44,5 @@ return [
     'paarungen' => 'Tandems',
     'paarungenInfo' => 'feste Tandems',
 
-    /* MeinBereich */
-    'meinBereichMotivation' => 'Bearbeiten Sie Ihre Daten und stellen Sie sich vor.',
-
-    'meinBereichMotivationDetails' => 'Was hat Sie dazu bewogen, DaZ-Buddy zu werden?',
-    'meinBereichMotivationDetailsPlaceholder' => 'Erläutern Sie Ihre Motivationsgründe.',
-
-    'meinBereichStudiengang' => 'Welchen Studiengang studieren Sie?',
-    'meinBereichStudiengangPlaceholder' => 'Geben Sie Ihren Studiengang an.',
-
-    'meinBereichFachsemester' => 'Im wievielten (Fach-)Semester befinden Sie sich?',
-    'meinBereichFachsemesterPlaceholder' => 'Geben Sie Ihr aktuelles (Fach-)Semester an.',
-
-    'meinBereichFreizeit' => 'Was machen Sie gerne in ihrer Freizeit?',
-    'meinBereichFreizeitPlaceholder' => 'Geben Sie Ihre Interessen an.',
-
-    'meinBereichErfahrung' => 'Haben Sie schon Erfahrungen im DaZ/DaF-Bereich, im Rahmen von anderen Praktika, sammeln können?',
-    'meinBereichErfahrungPlaceholder' => 'Nennen Sie Erfahrungen, die relevant sein könnten.',
-
-    'meinBereichTreffen' => 'Was könnten Sie sich vorstellen mit dem/der Schüler*in während der Treffen zu machen?',
-    'meinBereichTreffenPlaceholder' => 'Schlagen Sie Möglichkeiten der Zusammenarbeit vor.',
-
-    'meinBereichGruesse' => 'Welche Grüße möchten Sie an Ihre Profilbesucher*innen richten?',
-    'meinBereichGruessePlaceholder' => 'Hinterlegen Sie freundliche Grüße für Ihre Profilbesucher.',
-
-    /* components/auth-card.blade.php */
-    'backgroundImageAuth' => '../img/lehr_login.jpg',
 ];
 

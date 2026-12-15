@@ -134,13 +134,7 @@
                                 <td
                                     class="pl-6 py-4 whitespace-no-wrap align-top sm:table-cell">
 
-                                    @if (isset($user->unresolved_matching->image->filename))
-                                        <img src="{{ url('images/show/' . $user->unresolved_matching->id) }}"
-                                                            class="w-28 h-28 rounded-md object-cover border-gray-200">
-                                    @else
-                                        <img src="https://daz-buddies.digillab.uni-augsburg.de/img/avatar.jpg"
-                                                            class="w-28 h-28 rounded-md object-cover border-gray-200">
-                                    @endif
+                                    <img src="{{ $user->unresolved_matching->avatar_url }}" class="w-28 h-28 rounded-md object-cover border-gray-200">
 
                                 </td>
 

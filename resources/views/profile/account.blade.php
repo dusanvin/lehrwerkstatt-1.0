@@ -53,14 +53,14 @@
                 <!-- Success Message -->
 
                 <script>
-                    function removemessage() {
-                        document.getElementById('success_make_offer').remove();
+                    function removeMessage() {
+                        document.getElementById('success_message').remove();
                     }
                 </script>
 
                 @if ($message = Session::get('success'))
                     <div class="text-white px-6 py-4 border-0 rounded relative mb-4 bg-green-600 text-xs sm:text-sm lg:text-lg"
-                        id="success_make_offer">
+                        id="success_message">
 
                         <span class="text-xl inline-block mr-2 align-middle">
 
@@ -81,7 +81,7 @@
 
                         <button
                             class="absolute bg-transparent text-2xl font-semibold leading-none right-0 top-0 mt-4 mr-6 outline-none focus:outline-none"
-                            onclick="removemessage()">
+                            onclick="removeMessage()">
 
                             <span>×</span>
 
@@ -187,7 +187,6 @@
 
                                 </div>
 
-                                @if (isset($user->image->filename))
                                     <ul class="flex items-center">
 
                                         <li class="">
@@ -196,7 +195,7 @@
 
                                                 <div class="text-white flex items-center">
 
-                                                    <img src="{{ url('images/show/' . $user->id) }}"
+                                                    <img src="{{ $user->avatar_url }}"
                                                         class="w-28 h-28 rounded-md object-cover border-gray-200">
 
                                                     <span
@@ -281,80 +280,6 @@
                                         </li>
 
                                     </ul>
-                                @else
-                                    <ul class="flex items-center">
-
-                                        <li class="">
-
-                                            <div class="pr-3">
-
-                                                <div class="text-white flex items-center">
-
-                                                    <img src="https://lehrwerkstatt.digillab.uni-augsburg.de/img/avatar.jpg"
-                                                        class="w-28 h-28 rounded-md object-cover border-gray-200">
-
-                                                    <span
-                                                        class="text-xs sm:text-sm font-semibold text-left px-4 break-words">
-
-                                                        @php
-                                                            $displayName = trim(($user->vorname ?? '') . ' ' . ($user->nachname ?? ''));
-                                                        @endphp
-
-                                                        {{ $displayName !== '' ? $displayName : 'Konto' }}
-
-                                                        <div>
-
-                                                            <span
-                                                                class="font-normal text-gray-500">{{ $user->role->label() }}</span>
-
-                                                            <div class="flex mt-4">
-
-                                                                <form method="POST" action="{{ route('images.store') }}"
-                                                                    enctype="multipart/form-data" class="flex items-center">
-
-                                                                    @csrf
-
-                                                                    <input type="file" name="image" id="file"
-                                                                        class="mr-3 block w-full cursor-pointer bg-gray-50 border border-gray-300 text-gray-900 focus:outline-none focus:border-transparent text-sm rounded hover:bg-gray-700 hover:text-white transition-colors duration-200 transform duration-150 hover:scale-105" />
-
-                                                                    <button type="submit"
-                                                                        class="bg-transparent bg-gray-600 hover:bg-gray-700 text-white font-semibold text-sm py-2 pr-4 pl-3 border border-gray-600 hover:border-transparent focus:outline-none focus:ring ring-gray-600 focus:border-gray-300 rounded flex items-center transition-colors duration-200 transform duration-150 hover:scale-105">
-
-                                                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                                                            fill="none" viewBox="0 0 24 24"
-                                                                            stroke-width="1.5" stroke="currentColor"
-                                                                            class="w-6 h-6 ml-1">
-                                                                            <path stroke-linecap="round"
-                                                                                stroke-linejoin="round"
-                                                                                d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-                                                                        </svg>
-
-                                                                        <span class="pl-3 font-semibold">Hochladen</span>
-
-                                                                    </button>
-
-                                                                </form>
-
-                                                                @error('image')
-                                                                    <div class="mt-2 rounded border border-red-400 bg-red-100 px-3 py-2 text-sm text-red-700">
-                                                                        {{ $message }}
-                                                                    </div>
-                                                                @enderror
-
-                                                            </div>
-
-                                                        </div>
-
-                                                    </span>
-
-                                                </div>
-
-                                            </div>
-
-                                        </li>
-
-                                    </ul>
-                                @endif
 
                             </div>
 

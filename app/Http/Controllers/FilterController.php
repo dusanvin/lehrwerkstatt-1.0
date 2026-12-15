@@ -89,12 +89,12 @@ class FilterController extends Controller
     {
         $users = $users->reject(function ($user, $key) use ($selected_faecher) {
             if (isset($user->survey_data->faecher)) {
-                foreach ($selected_faecher as $fach) {
-                    $v = true;
+                $v = true;
+                foreach ($selected_faecher as $fach) {  
                     if (in_array($fach, $user->survey_data->faecher))
                         $v = false;
-                    return $v;
                 }
+                return $v;
             }
         });
         return $users;

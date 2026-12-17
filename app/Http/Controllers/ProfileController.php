@@ -129,7 +129,6 @@ class ProfileController extends Controller
         }
 
         if ($request->boolean('opt_out')) {
-            $user->is_evaluable = 0;
             $user->excludeFromMatching();
         }
 

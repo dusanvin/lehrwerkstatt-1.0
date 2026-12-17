@@ -164,16 +164,14 @@ class User extends Authenticatable implements MustVerifyEmail
 
     // User Opt-out
     public function excludeFromMatching() {
-        // einträge in denen user enthalten ist, können gelöscht werden
+        $this->is_evaluable = false;
         LehrStud::where('lehr_id', $this->id)->orWhere('stud_id', $this->id)->delete();
 
-        // falls nutzer in einem tandem ist, muss der entsprechende partner auch wieder verfügbar gemacht werden
         if (!$this->is_available) {
-            $this->matched_user->update(['is_available' => true]);  // saves change
+            $this->is_available = true;
+            $this->matched_user->is_available = true;
+            $this->matched_user->save();
         }
-
-        $this->is_evaluable = false;
-        $this->is_available = true;
         $this->save();
     }
 

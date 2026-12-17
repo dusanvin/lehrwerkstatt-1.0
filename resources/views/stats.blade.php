@@ -15,16 +15,10 @@
             }
         </style>
 
-
-
         <script>
             var jahrgang = @json(config('site_vars.jahrgang'));
             var teilnahmebedingungen = @json(config('site_vars.teilnahmebedingungen'));
         </script>
-
-        <script src="{{ asset('js/arrays_lehr.js') }}"></script>
-        <script src="{{ asset('js/arrays_stud.js') }}"></script>
-        <script src="{{ asset('js/arrays_matchings.js') }}"></script>
 
     </head>
 
@@ -462,12 +456,7 @@
 
                                                     <div class="text-xs sm:text-sm leading-5 font-medium text-white flex">
 
-                                                        @php
-                                                            $varName = 'available'.$role.$schulart;
-                                                        @endphp
-
-                                                        <a onclick="export{{ $role }}CSV('{{ $varName }}')"
-                                                            id="{{ $varName }}" href="#"
+                                                        <a href="{{ route('export-csv.available', ['role' => $role, 'schulart' => $schulart]) }}"
                                                             class="text-sm flex items-center justify-center px-3 py-2 space-x-2 text-white transition-colors duration-200 transform bg-indigo-500 rounded-md dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:bg-indigo-700 hover:bg-indigo-600 focus:outline-none focus:bg-indigo-500 focus:ring focus:ring-indigo-300 focus:ring-opacity-50 max-h-9 transform duration-150 hover:scale-105 transition-colors">
 
                                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -539,25 +528,11 @@
 
                                         </div>
 
-                                        <!-- <div class="px-6 py-4">
-
-                                                <div class="text-xs sm:text-sm leading-5 text-white">
-
-                                                    <p class="text-xs sm:text-sm leading-5 text-gray-400">
-
-                                                        Lehrkräfte
-
-                                                    </p>
-
-                                                </div>
-
-                                            </div> -->
-
                                         <div class="hidden sm:table-cell px-6 py-4 grid justify-items-end">
 
                                             <div class="text-xs sm:text-sm leading-5 font-medium text-white flex">
 
-                                                <a onclick="exportMatchingsCSV()" id="csv_link_matchings" href="#"
+                                                <a href="{{ route('export-csv.matchings') }}"
                                                     class="text-sm flex items-center justify-center px-3 py-2 space-x-2 text-white transition-colors duration-200 transform bg-indigo-500 rounded-md dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:bg-indigo-700 hover:bg-indigo-600 focus:outline-none focus:bg-indigo-500 focus:ring focus:ring-indigo-300 focus:ring-opacity-50 max-h-9 transform duration-150 hover:scale-105 transition-colors">
 
                                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none"
@@ -636,12 +611,7 @@
 
                                                 <div class="text-xs sm:text-sm leading-5 font-medium text-white flex">
 
-                                                    @php
-                                                        $varName = 'registered'.$role;
-                                                    @endphp
-
-                                                    <a onclick="export{{ $role }}CSV('{{ $varName }}')"
-                                                        id="{{ $varName }}" href="#"
+                                                    <a href="{{ route('export-csv.registered', ['role' => $role]) }}"
                                                         class="text-sm flex items-center justify-center px-3 py-2 space-x-2 text-white transition-colors duration-200 transform bg-indigo-500 rounded-md dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:bg-indigo-700 hover:bg-indigo-600 focus:outline-none focus:bg-indigo-500 focus:ring focus:ring-indigo-300 focus:ring-opacity-50 max-h-9 transform duration-150 hover:scale-105 transition-colors">
 
                                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none"

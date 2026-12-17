@@ -2,13 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\DateController;
 use App\Http\Controllers\FilterController;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\MatchingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ExportCsvController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -94,6 +94,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/profile/details/{id}', [ProfileController::class, 'show'])
         ->name('profile.details');
+
+        Route::prefix('export-csv')->name('export-csv.')->group(function () {
+            Route::get('/registered', [ExportCsvController::class, 'registered'])->name('registered');
+            Route::get('/available', [ExportCsvController::class, 'available'])->name('available');
+            Route::get('/matchings', [ExportCsvController::class, 'matchings'])->name('matchings');
+        });
 
     });
 

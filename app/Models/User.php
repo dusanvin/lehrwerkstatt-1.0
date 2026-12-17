@@ -96,6 +96,19 @@ class User extends Authenticatable implements MustVerifyEmail
         $this->attributes['survey_data'] = json_encode($value);
     }
 
+    public function getSurveyDataArray(): array
+    {
+        $raw = $this->attributes['survey_data'] ?? '';
+
+        if (! is_string($raw) || $raw === '') {
+            return [];
+        }
+
+        $decoded = json_decode($raw, true);
+
+        return is_array($decoded) ? $decoded : [];
+    }
+
 
     public function getFaecherAsStringAttribute()
     {
